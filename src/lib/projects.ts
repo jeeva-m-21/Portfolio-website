@@ -28,7 +28,7 @@ export const workItems: WorkItem[] = [
     kind: 'Editorial Paper Reader',
     year: '2026',
     summary:
-      'Reading-native arXiv preprint feed and progressive-disclosure paper reader combining fast hook-first triage with lossless primary-source depth.',
+      'Daily arXiv preprint reader that turns dense papers into scannable Problem, Method, Results, and Limitations cards.',
     architecture:
       'Daily ingestion pipeline producing structured Problem, Method, Results, and Limitations cards backed by a Next.js App Router reader.',
     metrics: ['Live at lekt.jeeva.website', 'Daily arXiv ingest', 'Progressive disclosure UI'],
@@ -47,7 +47,7 @@ export const workItems: WorkItem[] = [
     kind: 'MCP Codebase Map',
     year: '2026',
     summary:
-      'Local-first, verified dual-audience project map eliminating comprehension debt for human developers and blind exploration for AI coding agents via Model Context Protocol.',
+      'Local-first MCP server that maps any codebase with Tree-sitter so developers and AI coding agents understand architecture without blind exploration.',
     architecture:
       'Three-layer trust architecture combining deterministic Tree-sitter symbol parsing, framework resolvers, and grounded narrative generation with zero telemetry.',
     metrics: ['201 unit + 14 E2E tests', '100% local-first MCP', 'Zero telemetry'],
@@ -65,7 +65,7 @@ export const workItems: WorkItem[] = [
     kind: 'PostGIS + MCP Directory',
     year: '2026',
     summary:
-      'Chennai local business directory with natural language spatial search, two-stage PostgreSQL/PostGIS retrieval plus reranking, and an official MCP Registry server.',
+      'Chennai local business directory with natural-language spatial search powered by PostgreSQL/PostGIS, reranking, and an official MCP Registry server.',
     architecture:
       'Next.js 15 + PostgreSQL 16 / PostGIS 3.4 backend exposing both a web storefront and a stateless MCP endpoint for AI assistants.',
     metrics: ['234/234 Vitest passing', 'Playwright E2E verified', 'Published on MCP Registry'],
@@ -84,7 +84,7 @@ export const workItems: WorkItem[] = [
     kind: 'DDD Backend Platform',
     year: '2026',
     summary:
-      'Unified open-source platform for the AI/ML engineering lifecycle: experiment tracking, block-based notebooks, hybrid semantic search, and offline-first SDK.',
+      'Open-source ML engineering platform for experiment tracking, block notebooks, hybrid semantic search, and an offline-first SDK.',
     architecture:
       'Domain-Driven Design with Hexagonal Architecture, single PostgreSQL + pgvector store with Row-Level Security, and Redis Streams event consumer groups.',
     metrics: ['Hybrid vector + BM25 + trigram RRF', 'Redis Streams event bus', 'Kubernetes & Terraform ready'],
@@ -102,7 +102,7 @@ export const workItems: WorkItem[] = [
     kind: 'C++17 Inertial Navigation',
     year: '2026',
     summary:
-      'High-performance, zero-allocation C++17 15-state Error-State Kalman Filter (ESKF) for IMU-only dead-reckoning under heavy sensor degradation.',
+      'Zero-allocation C++17 15-state Error-State Kalman Filter (ESKF) for IMU-only dead-reckoning under heavy sensor degradation.',
     architecture:
       'Deterministic single-thread C++17 estimator with zero dynamic heap allocation in the hot loop, benchmarked across 50 degraded trajectory runs.',
     metrics: ['2.102 m ATE RMSE', '12.80 ms/s single-core latency', '23.52 MB peak RSS'],
@@ -120,15 +120,15 @@ export const workItems: WorkItem[] = [
     kind: 'Geospatial ML Planner',
     year: '2026',
     summary:
-      'Spatiotemporal urban heat intelligence and capital intervention planner across 15 zones and 200 wards of Greater Chennai Corporation.',
+      'Urban heat risk map and intervention planner covering all 15 zones and 200 wards of Greater Chennai Corporation.',
     architecture:
       'FastAPI + PostGIS backend paired with XGBoost thermal risk scoring and a Next.js + MapLibre GL interactive ward planner.',
     metrics: ['15 Zones · 200 Wards', 'FastAPI + PostGIS + XGBoost', 'Docker Compose ready'],
     stack: ['TypeScript', 'Next.js', 'FastAPI', 'PostGIS', 'XGBoost'],
-    image: '/images/chennai-train-station.jpg',
-    imageAlt: 'Urban transit architecture in Chennai',
+    image: '/images/thermal-satellite-imagery-shows-variations-in-northeast.png',
+    imageAlt: 'Thermal satellite imagery illustrating urban heat mapping and geospatial ML',
     imageWidth: 1920,
-    imageHeight: 1349,
+    imageHeight: 1080,
     github: 'https://github.com/jeeva-m-21/HeatScape-GCC',
   },
 ];
@@ -237,11 +237,11 @@ export const imageCredits = [
     pageUrl: 'https://commons.wikimedia.org/wiki/File:Parrys,_Chennai.jpg',
   },
   {
-    title: 'Chennai train station',
-    author: 'Arian Zwegers / MrPanyGoff',
-    licence: 'CC BY 2.0',
-    licenceUrl: 'https://creativecommons.org/licenses/by/2.0',
-    pageUrl: 'https://commons.wikimedia.org/wiki/File:Chennai_train_station.jpg',
+    title: 'Thermal Satellite Imagery (NESDIS 2016-09-13)',
+    author: 'NOAA / NASA',
+    licence: 'Public Domain',
+    licenceUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+    pageUrl: 'https://commons.wikimedia.org/wiki/File:Thermal_Satellite_Imagery_shows_Variations_in_Northeast_U_S_(NESDIS_2016-09-13).png',
   },
   {
     title: "Foucault's gyroscope, Astronomie populaire",

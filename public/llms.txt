@@ -1,0 +1,71 @@
+# Jeeva M — Software Development Engineer
+
+> Portfolio & structured resume for AI parsers, search crawlers, and developer tools.
+
+- Name: Jeeva M
+- Role: Software Development Engineer
+- Location: Chennai, India
+- Email: jeeva4772@gmail.com
+- Website: https://www.jeeva.website
+- GitHub: https://github.com/jeeva-m-21
+- LinkedIn: https://www.linkedin.com/in/jeeva4772/
+- Resume PDF: https://www.jeeva.website/resume.pdf
+
+## Education
+- Institution: Vellore Institute of Technology, Chennai
+- Degree: Integrated M.Tech in Software Engineering
+- CGPA: 9.07 / 10.00
+- Expected Graduation: June 2028
+
+## Experience
+### Zevaras — Software Development Engineer Intern (May 2026 – July 2026, Chennai, India)
+- Built and deployed a FastAPI-based RAG platform serving an internal legal knowledge base across PDF, DOCX, TXT, and Markdown with per-conversation isolation.
+- Combined dense vector search, BM25 keyword search, Reciprocal Rank Fusion, and a BGE cross-encoder reranker.
+- Designed a provider interface switching between Amazon Nova, Claude, and DeepSeek without modifying application logic.
+- Migrated from ChromaDB to PostgreSQL (pgvector) for production deployment, consolidating data services.
+- Stack: FastAPI, PostgreSQL, pgvector, AWS Bedrock, RRF, BGE Reranker
+
+### Indian Institute of Science (IISc), Bangalore — AI/ML Engineering Intern, M.S. Bobji Lab (May 2025 – June 2025, Bangalore, India)
+- Built and trained a 3.1M-parameter YOLOv8 Nano segmentation model on 358 field images and 4,812 annotated leaf polygons.
+- Reached 0.674 mAP@0.5 and 0.543 mAP@0.5:0.95 under leaf overlap, occlusion, and varying field illumination.
+- Reduced inference latency to 78 ms on a Qualcomm Snapdragon 855 for near real-time drone crop monitoring.
+- Stack: PyTorch, YOLOv8, OpenCV, Edge AI, Snapdragon 855
+
+### HCLTech — Software Engineering Intern (2024, Chennai, India)
+- Contributed to enterprise-scale software development projects within cross-functional engineering teams.
+- Applied structured code review, testing, and documentation practices across large codebases.
+- Stack: Software Engineering, CI/CD, Enterprise Systems
+
+## Selected Projects
+1. **Lekt** (2026) — Editorial Paper Reader (`TypeScript`, `Next.js`, `React`, `Tailwind CSS`)
+   - Summary: Daily arXiv preprint reader that turns dense papers into scannable Problem, Method, Results, and Limitations cards.
+   - Live: https://lekt.jeeva.website/ | GitHub: https://github.com/jeeva-m-21/lekt
+2. **Orient** (2026) — MCP Codebase Map (`TypeScript`, `MCP`, `Tree-sitter`, `Next.js`)
+   - Summary: Local-first MCP server that maps any codebase with Tree-sitter so developers and AI coding agents understand architecture without blind exploration.
+   - Metrics: 201 unit + 14 E2E tests, 100% local-first MCP, zero telemetry.
+   - GitHub: https://github.com/jeeva-m-21/orient
+3. **Shopfront** (2026) — PostGIS + MCP Directory (`TypeScript`, `Next.js 15`, `PostGIS`, `MCP`, `Vitest`)
+   - Summary: Chennai local business directory with natural-language spatial search powered by PostgreSQL/PostGIS, reranking, and an official MCP Registry server.
+   - Metrics: 234/234 Vitest passing, Playwright E2E verified, published on MCP Registry.
+   - Live: https://shopfront-rouge.vercel.app | GitHub: https://github.com/jeeva-m-21/shopfront
+4. **ResearchOS** (2026) — DDD Backend Platform (`Python`, `FastAPI`, `PostgreSQL`, `pgvector`, `Redis Streams`, `Next.js`)
+   - Summary: Open-source ML engineering platform for experiment tracking, block notebooks, hybrid semantic search, and an offline-first SDK.
+   - GitHub: https://github.com/jeeva-m-21/ResearchOS
+5. **Path Finder ESKF** (2026) — C++17 Inertial Navigation (`C++17`, `Python`, `15-State ESKF`)
+   - Summary: Zero-allocation C++17 15-state Error-State Kalman Filter (ESKF) for IMU-only dead-reckoning under heavy sensor degradation.
+   - Metrics: 2.102 m ATE RMSE, 12.80 ms/s single-core latency, 23.52 MB peak RSS.
+   - GitHub: https://github.com/jeeva-m-21/samsung-track3-pathfinder
+6. **HeatScape GCC** (2026) — Geospatial ML Planner (`TypeScript`, `Next.js`, `FastAPI`, `PostGIS`, `XGBoost`)
+   - Summary: Urban heat risk map and intervention planner covering all 15 zones and 200 wards of Greater Chennai Corporation.
+   - GitHub: https://github.com/jeeva-m-21/HeatScape-GCC
+
+## Achievements
+- First Prize · HCLTech Embedded Systems Hackathon (2024)
+- Merit Student Award (Twice) · VIT Chennai (2024–2025, 9.07 CGPA)
+- Coordinator · Frontend Kickstart, ACM VIT Chapter (2024)
+
+## Core Stack
+- Languages: Python, TypeScript, C / C++17, Java, SQL
+- Backend & AI: FastAPI, Next.js, PyTorch, LangGraph, MCP, BGE Reranking
+- Data & Infra: PostgreSQL, pgvector, PostGIS, Redis Streams, Docker, Kubernetes
+- Quality & Edge: Vitest, Playwright, Tree-sitter, YOLOv8, 15-State ESKF

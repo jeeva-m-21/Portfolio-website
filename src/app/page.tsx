@@ -1,5 +1,4 @@
-import Link from 'next/link';
-import { ArrowUpRight, FileText } from 'lucide-react';
+import { ArrowUpRight, FileText, Mail } from 'lucide-react';
 import {
   profile,
   workItems,
@@ -7,7 +6,7 @@ import {
   achievements,
   proofColumns,
 } from '@/lib/projects';
-import { QuietLedger } from '@/components/features/QuietLedger';
+import { ProjectShowcase } from '@/components/features/ProjectShowcase';
 import { LiveInstrument } from '@/components/features/LiveInstrument';
 import { StackMarquee } from '@/components/features/StackMarquee';
 import { StackIcon } from '@/components/features/StackIcon';
@@ -16,9 +15,25 @@ import { HeroReveal, Reveal } from '@/components/features/MotionPrimitives';
 export default function HomePage() {
   return (
     <div>
-      {/* Hero: Single-page SDE resume header + two technical doors */}
-      <section className="bg-[var(--dark)] px-6 pb-20 pt-10 text-[var(--dark-ink)] sm:px-8 sm:pb-28 sm:pt-14">
-        <div className="mx-auto max-w-[1440px]">
+      {/* Hero: Single-page SDE resume with technical server-rack background */}
+      <section
+        aria-label="Introduction"
+        className="relative overflow-hidden bg-[var(--dark)] px-6 py-24 text-[var(--dark-ink)] sm:px-8 sm:py-32"
+      >
+        <img
+          src="/images/noirlab-hq-server-racks-6v6a0404-cc.jpg"
+          alt="Compute server racks in a data center"
+          width={1920}
+          height={1280}
+          decoding="async"
+          className="qi-slow-drift pointer-events-none absolute inset-0 h-full w-full object-cover opacity-30"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[#0b0c0e]/75"
+        />
+
+        <div className="relative mx-auto max-w-[1440px]">
           <HeroReveal delay={0}>
             <h1 className="mx-auto max-w-[18ch] text-center text-[clamp(34px,3.4vw,52px)] font-medium leading-[1.05] tracking-[-0.03em] text-[var(--dark-ink)]">
               Software systems
@@ -28,11 +43,14 @@ export default function HomePage() {
           </HeroReveal>
 
           <HeroReveal delay={0.08}>
-            <p className="mx-auto mt-5 max-w-[52ch] text-center text-[17px] leading-[1.45] text-[var(--dark-muted)]">
+            <p className="mx-auto mt-5 max-w-[54ch] text-center text-[17px] leading-[1.45] text-[var(--dark-ink)]/85">
               {profile.name} · {profile.role} · {profile.education.degree}, VIT Chennai ({profile.education.cgpa})
             </p>
+            <p className="mx-auto mt-2 max-w-[52ch] text-center text-[15px] leading-[1.5] text-[var(--dark-muted)]">
+              Backend retrieval engines, local-first MCP developer tools, and zero-allocation C++17 systems.
+            </p>
 
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <a
                 href={profile.resumeUrl}
                 target="_blank"
@@ -60,54 +78,13 @@ export default function HomePage() {
                 LinkedIn
                 <ArrowUpRight size={15} />
               </a>
-            </div>
-          </HeroReveal>
-
-          <HeroReveal delay={0.14}>
-            <div className="mt-12 flex justify-center gap-[14px] sm:mt-14 sm:gap-[80px]">
-              <Link
-                href="#projects"
-                className="group block w-[168px] sm:w-[280px]"
+              <a
+                href={`mailto:${profile.email}`}
+                className="inline-flex items-center gap-1.5 bg-[var(--dark-surface)] px-4 py-3 text-[15px] font-medium text-[var(--dark-ink)] transition-colors duration-150 hover:bg-[#1f2228]"
               >
-                <div className="aspect-[3/4] w-full overflow-hidden bg-[var(--dark-surface)]">
-                  <img
-                    src="/images/noirlab-hq-server-racks-6v6a0404-cc.jpg"
-                    alt="Compute server racks representing production platforms and developer tools"
-                    width={1920}
-                    height={1280}
-                    decoding="async"
-                    className="qi-slow-drift h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
-                  />
-                </div>
-                <p className="mt-4 text-[17px] font-medium text-[var(--dark-ink)] sm:text-[22px]">
-                  Projects
-                </p>
-                <p className="mt-1 text-[14px] text-[var(--dark-muted)] sm:text-[17px]">
-                  AI platforms, MCP &amp; C++17
-                </p>
-              </Link>
-
-              <Link
-                href="#experience"
-                className="group block w-[168px] sm:w-[280px]"
-              >
-                <div className="aspect-[3/4] w-full overflow-hidden bg-[var(--dark-surface)]">
-                  <img
-                    src="/images/servers-in-a-rack.jpg"
-                    alt="Structured server rack representing production engineering internships"
-                    width={1886}
-                    height={2835}
-                    decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
-                  />
-                </div>
-                <p className="mt-4 text-[17px] font-medium text-[var(--dark-ink)] sm:text-[22px]">
-                  Experience
-                </p>
-                <p className="mt-1 text-[14px] text-[var(--dark-muted)] sm:text-[17px]">
-                  Zevaras, IISc &amp; HCLTech
-                </p>
-              </Link>
+                <Mail size={15} />
+                {profile.email}
+              </a>
             </div>
           </HeroReveal>
         </div>
@@ -116,13 +93,20 @@ export default function HomePage() {
       {/* Moving tech stack marquee with official SVG icons */}
       <StackMarquee />
 
-      {/* Section 1: Resume Experience, Education & Recognition */}
-      <section id="experience" className="mx-auto max-w-[1440px] px-6 py-20 sm:px-8 sm:py-24">
+      {/* Section 1: Experience, Education & Recognition */}
+      <section
+        id="experience"
+        aria-labelledby="experience-heading"
+        className="mx-auto max-w-[1440px] px-6 py-20 sm:px-8 sm:py-24"
+      >
         <Reveal>
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-[34%_1fr] lg:gap-12">
-            <div className="space-y-10">
+            <div className="space-y-8">
               <div>
-                <h2 className="text-[32px] font-medium tracking-[-0.02em] text-[var(--ink)]">
+                <h2
+                  id="experience-heading"
+                  className="text-[32px] font-medium tracking-[-0.02em] text-[var(--ink)]"
+                >
                   Experience
                 </h2>
                 <p className="mt-3 max-w-[36ch] text-[17px] leading-[1.45] text-[var(--muted)]">
@@ -130,15 +114,13 @@ export default function HomePage() {
                 </p>
               </div>
 
-              <div className="space-y-4 bg-[var(--surface)] p-5 text-[14px]">
+              <div className="space-y-2 bg-[var(--surface)] p-5 text-[14px]">
                 <p className="font-medium text-[var(--ink)]">Education</p>
-                <div>
-                  <p className="font-medium text-[var(--ink)]">{profile.education.institution}</p>
-                  <p className="mt-0.5 text-[var(--muted)]">{profile.education.degree}</p>
-                  <p className="mt-1 tabular-nums font-medium text-[var(--accent)]">
-                    {profile.education.cgpa} CGPA · {profile.education.graduation}
-                  </p>
-                </div>
+                <p className="font-medium text-[var(--ink)]">{profile.education.institution}</p>
+                <p className="text-[var(--muted)]">{profile.education.degree}</p>
+                <p className="tabular-nums font-medium text-[var(--accent)]">
+                  {profile.education.cgpa} CGPA · {profile.education.graduation}
+                </p>
               </div>
 
               <div className="space-y-3 text-[14px]">
@@ -150,16 +132,19 @@ export default function HomePage() {
                       className="flex items-baseline justify-between gap-4"
                     >
                       <span className="text-[var(--ink)]">{ach.title}</span>
-                      <span className="shrink-0 tabular-nums text-[var(--muted)]">
+                      <time
+                        dateTime={ach.year}
+                        className="shrink-0 tabular-nums text-[var(--muted)]"
+                      >
                         {ach.year}
-                      </span>
+                      </time>
                     </li>
                   ))}
                 </ul>
               </div>
             </div>
 
-            <div className="space-y-8">
+            <div className="space-y-6">
               {experiences.map((exp) => (
                 <article
                   key={`${exp.organization}-${exp.startDate}`}
@@ -170,7 +155,8 @@ export default function HomePage() {
                       {exp.organization}
                     </h3>
                     <span className="text-[14px] tabular-nums text-[var(--muted)]">
-                      {exp.startDate} – {exp.endDate} · {exp.location}
+                      <time dateTime={exp.startDate}>{exp.startDate}</time> –{' '}
+                      <time dateTime={exp.endDate}>{exp.endDate}</time> · {exp.location}
                     </span>
                   </div>
                   <p className="mt-1 text-[16px] font-medium text-[var(--accent)]">
@@ -204,113 +190,46 @@ export default function HomePage() {
         </Reveal>
       </section>
 
-      {/* Section 2: Projects Ledger + Technical Cards + Live RRF Instrument */}
-      <section id="projects" className="mx-auto max-w-[1440px] px-6 py-16 sm:px-8 sm:py-20">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <Reveal>
-              <QuietLedger items={workItems} />
-            </Reveal>
-          </div>
-          <div className="lg:col-span-6">
-            <Reveal delay={0.08}>
+      {/* Section 2: Unified Project View + Interactive Hybrid RRF Demo */}
+      <section
+        id="projects"
+        aria-label="Projects"
+        className="mx-auto max-w-[1440px] px-6 py-16 sm:px-8 sm:py-20"
+      >
+        <Reveal>
+          <ProjectShowcase items={workItems} />
+        </Reveal>
+
+        <Reveal delay={0.08} className="mt-16">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-5">
+              <h3 className="text-[22px] font-medium tracking-[-0.01em] text-[var(--ink)]">
+                Live retrieval playground
+              </h3>
+              <p className="mt-2 max-w-[44ch] text-[16px] leading-[1.5] text-[var(--muted)]">
+                Interactive Reciprocal Rank Fusion ranker combining Dense vector search, BM25 keyword match, and Trigram similarity, built for production RAG pipelines.
+              </p>
+            </div>
+            <div className="lg:col-span-7">
               <LiveInstrument />
-            </Reveal>
-          </div>
-        </div>
-
-        <Reveal delay={0.1}>
-          <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {workItems.map((item) => (
-              <article
-                key={item.slug}
-                id={item.slug}
-                className="group flex flex-col bg-[var(--surface)]"
-              >
-                <div className="aspect-[16/10] w-full overflow-hidden bg-[var(--dark-surface)]">
-                  <img
-                    src={item.image}
-                    alt={item.imageAlt}
-                    width={item.imageWidth}
-                    height={item.imageHeight}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-                  />
-                </div>
-
-                <div className="flex flex-1 flex-col p-6">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <h3 className="text-[22px] font-medium tracking-[-0.01em] text-[var(--ink)]">
-                      {item.title}
-                    </h3>
-                    <span className="text-[14px] tabular-nums text-[var(--muted)]">
-                      {item.year}
-                    </span>
-                  </div>
-                  <p className="mt-1 text-[14px] text-[var(--muted)]">{item.kind}</p>
-
-                  <p className="mt-3 text-[15px] leading-[1.5] text-[var(--ink)]">
-                    {item.summary}
-                  </p>
-
-                  <ul className="mt-4 space-y-1 text-[14px] text-[var(--muted)]">
-                    {item.metrics.map((metric) => (
-                      <li key={metric} className="tabular-nums">
-                        · {metric}
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {item.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="inline-flex items-center gap-1.5 bg-[var(--bg)] px-2.5 py-1 text-[13px] text-[var(--ink)]"
-                      >
-                        <StackIcon name={tech} size={12} className="text-[var(--accent)]" />
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="mt-auto flex flex-wrap gap-4 pt-5 text-[14px] font-medium">
-                    {item.liveUrl && (
-                      <a
-                        href={item.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="qi-link inline-flex items-center gap-1"
-                      >
-                        Live app
-                        <ArrowUpRight size={14} />
-                      </a>
-                    )}
-                    {item.github && (
-                      <a
-                        href={item.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="qi-link inline-flex items-center gap-1"
-                      >
-                        GitHub
-                        <ArrowUpRight size={14} />
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </article>
-            ))}
+            </div>
           </div>
         </Reveal>
       </section>
 
       {/* Section 3: Core stack with icons on Cobalt field */}
-      <section id="stack" className="bg-[var(--accent)] px-6 py-24 text-[var(--accent-ink)] sm:px-8 sm:py-28">
+      <section
+        id="stack"
+        aria-labelledby="stack-heading"
+        className="bg-[var(--accent)] px-6 py-24 text-[var(--accent-ink)] sm:px-8 sm:py-28"
+      >
         <Reveal>
           <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-12 lg:grid-cols-12">
             <div className="lg:col-span-3">
-              <h2 className="text-[32px] font-medium leading-[1.1] tracking-[-0.02em]">
+              <h2
+                id="stack-heading"
+                className="text-[32px] font-medium leading-[1.1] tracking-[-0.02em]"
+              >
                 Core stack
               </h2>
             </div>
@@ -336,8 +255,12 @@ export default function HomePage() {
         </Reveal>
       </section>
 
-      {/* Section 4: Contact — Sentence, portrait, links */}
-      <section id="contact" className="mx-auto max-w-[1440px] px-6 pb-8 pt-24 sm:px-8 sm:pt-32">
+      {/* Section 4: Contact */}
+      <section
+        id="contact"
+        aria-label="Contact"
+        className="mx-auto max-w-[1440px] px-6 pb-8 pt-24 sm:px-8 sm:pt-32"
+      >
         <Reveal>
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-5">
@@ -349,7 +272,7 @@ export default function HomePage() {
 
             <div className="hidden lg:col-span-2 lg:block" />
 
-            <div className="flex items-start gap-6 lg:col-span-5 lg:gap-10">
+            <address className="flex items-start gap-6 not-italic lg:col-span-5 lg:gap-10">
               <div className="h-[96px] w-[96px] shrink-0 overflow-hidden bg-[var(--surface)] sm:h-[160px] sm:w-[160px]">
                 <img
                   src="/images/parrys-chennai.jpg"
@@ -391,7 +314,7 @@ export default function HomePage() {
                   {profile.location} · {profile.replyTime}
                 </p>
               </div>
-            </div>
+            </address>
           </div>
         </Reveal>
       </section>
