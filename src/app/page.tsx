@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ArrowUpRight, FileText } from 'lucide-react';
 import {
   profile,
   workItems,
@@ -8,13 +9,15 @@ import {
 } from '@/lib/projects';
 import { QuietLedger } from '@/components/features/QuietLedger';
 import { LiveInstrument } from '@/components/features/LiveInstrument';
+import { StackMarquee } from '@/components/features/StackMarquee';
+import { StackIcon } from '@/components/features/StackIcon';
 import { HeroReveal, Reveal } from '@/components/features/MotionPrimitives';
 
 export default function HomePage() {
   return (
     <div>
-      {/* Hero: Two doors on a dark wall */}
-      <section className="bg-[var(--dark)] px-6 pb-24 pt-12 text-[var(--dark-ink)] sm:px-8 sm:pb-36 sm:pt-16">
+      {/* Hero: Single-page SDE resume header + two technical doors */}
+      <section className="bg-[var(--dark)] px-6 pb-20 pt-10 text-[var(--dark-ink)] sm:px-8 sm:pb-28 sm:pt-14">
         <div className="mx-auto max-w-[1440px]">
           <HeroReveal delay={0}>
             <h1 className="mx-auto max-w-[18ch] text-center text-[clamp(34px,3.4vw,52px)] font-medium leading-[1.05] tracking-[-0.03em] text-[var(--dark-ink)]">
@@ -25,15 +28,45 @@ export default function HomePage() {
           </HeroReveal>
 
           <HeroReveal delay={0.08}>
-            <p className="mx-auto mt-6 max-w-[46ch] text-center text-[17px] leading-[1.45] text-[var(--dark-muted)]">
-              Jeeva M · Software Development Engineer in Chennai. Backend retrieval engines, MCP developer tools, and real-time systems.
+            <p className="mx-auto mt-5 max-w-[52ch] text-center text-[17px] leading-[1.45] text-[var(--dark-muted)]">
+              {profile.name} · {profile.role} · {profile.education.degree}, VIT Chennai ({profile.education.cgpa})
             </p>
+
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href={profile.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="qi-btn text-[15px]"
+              >
+                <FileText size={16} />
+                Resume PDF
+              </a>
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 bg-[var(--dark-surface)] px-4 py-3 text-[15px] font-medium text-[var(--dark-ink)] transition-colors duration-150 hover:bg-[#1f2228]"
+              >
+                GitHub
+                <ArrowUpRight size={15} />
+              </a>
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 bg-[var(--dark-surface)] px-4 py-3 text-[15px] font-medium text-[var(--dark-ink)] transition-colors duration-150 hover:bg-[#1f2228]"
+              >
+                LinkedIn
+                <ArrowUpRight size={15} />
+              </a>
+            </div>
           </HeroReveal>
 
           <HeroReveal delay={0.14}>
-            <div className="mt-14 flex justify-center gap-[14px] sm:mt-16 sm:gap-[80px]">
+            <div className="mt-12 flex justify-center gap-[14px] sm:mt-14 sm:gap-[80px]">
               <Link
-                href="/projects"
+                href="#projects"
                 className="group block w-[168px] sm:w-[280px]"
               >
                 <div className="aspect-[3/4] w-full overflow-hidden bg-[var(--dark-surface)]">
@@ -55,7 +88,7 @@ export default function HomePage() {
               </Link>
 
               <Link
-                href="/experience"
+                href="#experience"
                 className="group block w-[168px] sm:w-[280px]"
               >
                 <div className="aspect-[3/4] w-full overflow-hidden bg-[var(--dark-surface)]">
@@ -80,80 +113,37 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Section 1: Quiet ledger + Live interactive instrument */}
-      <section id="work" className="mx-auto max-w-[1440px] px-6 py-20 sm:px-8 sm:py-24">
-        <div className="max-w-[640px] lg:ml-[18%]">
-          <Reveal>
-            <QuietLedger items={workItems} />
-          </Reveal>
+      {/* Moving tech stack marquee with official SVG icons */}
+      <StackMarquee />
 
-          <Reveal delay={0.08} className="mt-12">
-            <LiveInstrument />
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Section 2: About — Side facts, wide paragraph */}
-      <section className="mx-auto max-w-[1440px] px-6 py-20 sm:px-8 sm:py-24">
+      {/* Section 1: Resume Experience, Education & Recognition */}
+      <section id="experience" className="mx-auto max-w-[1440px] px-6 py-20 sm:px-8 sm:py-24">
         <Reveal>
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[34%_1fr] lg:gap-0">
-            <div className="order-2 space-y-5 text-[14px] lg:order-1">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-[34%_1fr] lg:gap-12">
+            <div className="space-y-10">
               <div>
-                <p className="text-[var(--muted)]">Based in</p>
-                <p className="mt-0.5 font-medium text-[var(--ink)]">{profile.location}</p>
-              </div>
-              <div>
-                <p className="text-[var(--muted)]">Program</p>
-                <p className="mt-0.5 font-medium text-[var(--ink)]">
-                  M.Tech SE · VIT Chennai
+                <h2 className="text-[32px] font-medium tracking-[-0.02em] text-[var(--ink)]">
+                  Experience
+                </h2>
+                <p className="mt-3 max-w-[36ch] text-[17px] leading-[1.45] text-[var(--muted)]">
+                  Backend retrieval engines, edge computer vision, and enterprise engineering.
                 </p>
               </div>
-              <div>
-                <p className="text-[var(--muted)]">Academic standing</p>
-                <p className="mt-0.5 tabular-nums font-medium text-[var(--ink)]">
-                  {profile.education.cgpa} CGPA
-                </p>
-              </div>
-            </div>
 
-            <div className="order-1 max-w-[60ch] lg:order-2">
-              <h2 className="text-[32px] font-medium tracking-[-0.02em] text-[var(--ink)]">
-                Engineering practice
-              </h2>
-              <p className="mt-4 text-[22px] leading-[1.35] text-[var(--ink)]">
-                I work on the part after the demo: multi-tenant PostgreSQL and pgvector retrieval engines, local-first MCP developer tools, and zero-allocation C++17 navigation pipelines.
-              </p>
-            </div>
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.08}>
-          <div className="mt-16 grid grid-cols-1 gap-10 lg:grid-cols-[34%_1fr] lg:gap-0">
-            <div>
-              <p className="text-[14px] font-medium text-[var(--muted)]">Record</p>
-            </div>
-
-            <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 sm:gap-16">
-              <div>
-                <p className="mb-4 text-[14px] font-medium text-[var(--ink)]">Experience</p>
-                <ul className="space-y-3 text-[14px]">
-                  {experiences.map((exp) => (
-                    <li
-                      key={exp.organization}
-                      className="flex items-baseline justify-between gap-4"
-                    >
-                      <span className="text-[var(--ink)]">{exp.organization}</span>
-                      <span className="shrink-0 tabular-nums text-[var(--muted)]">
-                        {exp.startDate}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+              <div className="space-y-4 bg-[var(--surface)] p-5 text-[14px]">
+                <p className="font-medium text-[var(--ink)]">Education</p>
+                <div>
+                  <p className="font-medium text-[var(--ink)]">{profile.education.institution}</p>
+                  <p className="mt-0.5 text-[var(--muted)]">{profile.education.degree}</p>
+                  <p className="mt-1 tabular-nums font-medium text-[var(--accent)]">
+                    {profile.education.cgpa} CGPA · {profile.education.graduation}
+                  </p>
+                </div>
               </div>
 
-              <div>
-                <p className="mb-4 text-[14px] font-medium text-[var(--ink)]">Recognition</p>
-                <ul className="space-y-3 text-[14px]">
+              <div className="space-y-3 text-[14px]">
+                <p className="font-medium text-[var(--ink)]">Recognition</p>
+                <ul className="space-y-3">
                   {achievements.map((ach) => (
                     <li
                       key={ach.id}
@@ -168,12 +158,155 @@ export default function HomePage() {
                 </ul>
               </div>
             </div>
+
+            <div className="space-y-8">
+              {experiences.map((exp) => (
+                <article
+                  key={`${exp.organization}-${exp.startDate}`}
+                  className="bg-[var(--surface)] p-6 sm:p-7"
+                >
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 className="text-[22px] font-medium tracking-[-0.01em] text-[var(--ink)]">
+                      {exp.organization}
+                    </h3>
+                    <span className="text-[14px] tabular-nums text-[var(--muted)]">
+                      {exp.startDate} – {exp.endDate} · {exp.location}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-[16px] font-medium text-[var(--accent)]">
+                    {exp.role}
+                  </p>
+
+                  <ul className="mt-4 space-y-2 text-[16px] leading-[1.5] text-[var(--ink)]">
+                    {exp.contributions.map((item, idx) => (
+                      <li key={idx} className="flex gap-2.5">
+                        <span className="text-[var(--muted)]" aria-hidden="true">·</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {exp.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="inline-flex items-center gap-1.5 bg-[var(--bg)] px-2.5 py-1 text-[13px] font-medium text-[var(--ink)]"
+                      >
+                        <StackIcon name={tech} size={13} className="text-[var(--accent)]" />
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </Reveal>
       </section>
 
-      {/* Section 3: Proof — Plain names in columns on Cobalt field */}
-      <section className="bg-[var(--accent)] px-6 py-28 text-[var(--accent-ink)] sm:px-8 sm:py-32">
+      {/* Section 2: Projects Ledger + Technical Cards + Live RRF Instrument */}
+      <section id="projects" className="mx-auto max-w-[1440px] px-6 py-16 sm:px-8 sm:py-20">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <Reveal>
+              <QuietLedger items={workItems} />
+            </Reveal>
+          </div>
+          <div className="lg:col-span-6">
+            <Reveal delay={0.08}>
+              <LiveInstrument />
+            </Reveal>
+          </div>
+        </div>
+
+        <Reveal delay={0.1}>
+          <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {workItems.map((item) => (
+              <article
+                key={item.slug}
+                id={item.slug}
+                className="group flex flex-col bg-[var(--surface)]"
+              >
+                <div className="aspect-[16/10] w-full overflow-hidden bg-[var(--dark-surface)]">
+                  <img
+                    src={item.image}
+                    alt={item.imageAlt}
+                    width={item.imageWidth}
+                    height={item.imageHeight}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                  />
+                </div>
+
+                <div className="flex flex-1 flex-col p-6">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <h3 className="text-[22px] font-medium tracking-[-0.01em] text-[var(--ink)]">
+                      {item.title}
+                    </h3>
+                    <span className="text-[14px] tabular-nums text-[var(--muted)]">
+                      {item.year}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-[14px] text-[var(--muted)]">{item.kind}</p>
+
+                  <p className="mt-3 text-[15px] leading-[1.5] text-[var(--ink)]">
+                    {item.summary}
+                  </p>
+
+                  <ul className="mt-4 space-y-1 text-[14px] text-[var(--muted)]">
+                    {item.metrics.map((metric) => (
+                      <li key={metric} className="tabular-nums">
+                        · {metric}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {item.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="inline-flex items-center gap-1.5 bg-[var(--bg)] px-2.5 py-1 text-[13px] text-[var(--ink)]"
+                      >
+                        <StackIcon name={tech} size={12} className="text-[var(--accent)]" />
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="mt-auto flex flex-wrap gap-4 pt-5 text-[14px] font-medium">
+                    {item.liveUrl && (
+                      <a
+                        href={item.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="qi-link inline-flex items-center gap-1"
+                      >
+                        Live app
+                        <ArrowUpRight size={14} />
+                      </a>
+                    )}
+                    {item.github && (
+                      <a
+                        href={item.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="qi-link inline-flex items-center gap-1"
+                      >
+                        GitHub
+                        <ArrowUpRight size={14} />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </Reveal>
+      </section>
+
+      {/* Section 3: Core stack with icons on Cobalt field */}
+      <section id="stack" className="bg-[var(--accent)] px-6 py-24 text-[var(--accent-ink)] sm:px-8 sm:py-28">
         <Reveal>
           <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-12 lg:grid-cols-12">
             <div className="lg:col-span-3">
@@ -188,9 +321,12 @@ export default function HomePage() {
                   <p className="mb-3 text-[17px] font-normal text-white/80">
                     {col.heading}
                   </p>
-                  <ul className="space-y-1.5 text-[22px] leading-[1.4] text-white">
+                  <ul className="space-y-2 text-[20px] leading-[1.4] text-white">
                     {col.items.map((item) => (
-                      <li key={item}>{item}</li>
+                      <li key={item} className="flex items-center gap-2.5">
+                        <StackIcon name={item} size={16} className="shrink-0 text-white/90" />
+                        <span>{item}</span>
+                      </li>
                     ))}
                   </ul>
                 </div>
@@ -200,8 +336,8 @@ export default function HomePage() {
         </Reveal>
       </section>
 
-      {/* Section 4: Contact — Sentence, portrait, two links */}
-      <section className="mx-auto max-w-[1440px] px-6 pb-8 pt-32 sm:px-8 sm:pt-40">
+      {/* Section 4: Contact — Sentence, portrait, links */}
+      <section id="contact" className="mx-auto max-w-[1440px] px-6 pb-8 pt-24 sm:px-8 sm:pt-32">
         <Reveal>
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-5">
@@ -241,6 +377,14 @@ export default function HomePage() {
                     className="qi-link w-fit"
                   >
                     LinkedIn
+                  </a>
+                  <a
+                    href={profile.resumeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="qi-link w-fit"
+                  >
+                    Download Resume PDF
                   </a>
                 </div>
                 <p className="mt-5 text-[14px] text-[var(--muted)]">
