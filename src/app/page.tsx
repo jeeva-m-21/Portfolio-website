@@ -1,150 +1,255 @@
 import Link from 'next/link';
-import { ProjectCard } from '@/components/features/ProjectCard';
-import { Timeline } from '@/components/features/Timeline';
-import { projects, experiences, achievements } from '@/lib/projects';
+import {
+  profile,
+  workItems,
+  experiences,
+  achievements,
+  proofColumns,
+} from '@/lib/projects';
+import { QuietLedger } from '@/components/features/QuietLedger';
+import { LiveInstrument } from '@/components/features/LiveInstrument';
+import { HeroReveal, Reveal } from '@/components/features/MotionPrimitives';
 
 export default function HomePage() {
-  const featured = projects.slice(0, 2);
-  const timelineEntries = [
-    ...experiences.map((exp) => ({
-      id: exp.organization.toLowerCase().replace(/\s+/g, '-'),
-      title: exp.role,
-      subtitle: exp.organization,
-      date: `${exp.startDate} — ${exp.endDate || 'Present'}`,
-      details: exp.contributions.slice(0, 2),
-    })),
-    ...achievements.map((a) => ({
-      id: a.id, title: a.title, subtitle: a.subtitle, date: a.date, description: a.description,
-    })),
-  ];
-
-  // Pull quote from first ADR
   return (
-    <div className="min-h-screen">
-      {/* Hero — rewritten with Constitution positioning */}
-      <section className="relative -mt-14 flex min-h-[70vh] sm:min-h-[90vh] items-center px-6 sm:px-16 lg:px-24">
-        <div className="relative z-10 max-w-4xl">
-          <p
-            className="font-mono text-sm tracking-widest text-accent"
-            style={{ animation: 'fadeUp 0.5s 0.05s both' }}
-          >
-            JEEVA M
-          </p>
-          <h1 className="mt-8 text-4xl font-semibold leading-tight tracking-tight text-text-primary sm:text-6xl lg:text-8xl">
-            <span style={{ animation: 'fadeUp 0.6s 0.1s both', display: 'block' }}>I build AI-native</span>
-            <span style={{ animation: 'fadeUp 0.6s 0.2s both', display: 'block' }}>systems for</span>
-            <span className="text-accent" style={{ animation: 'fadeUp 0.6s 0.3s both', display: 'block' }}>research and</span>
-            <span className="text-accent" style={{ animation: 'fadeUp 0.6s 0.4s both', display: 'block' }}>operations.</span>
-          </h1>
-          <p
-            className="mt-8 max-w-2xl text-base leading-relaxed sm:text-xl text-text-secondary"
-            style={{ animation: 'fadeUp 0.6s 0.55s both' }}
-          >
-            Currently designing ResearchOS — an operating system for the
-            complete research lifecycle. Previously at IISc, HCLTech, and Zevaras.
-          </p>
-          <div
-            className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6"
-            style={{ animation: 'fadeUp 0.6s 0.7s both' }}
-          >
-            <Link
-              href="/projects/researchos"
-              className="inline-flex items-center gap-2 rounded-xl bg-text-primary px-6 py-3 text-sm font-medium text-bg-primary transition-all duration-medium hover:bg-text-secondary active:scale-[0.98]"
-            >
-              Explore ResearchOS
-              <span className="font-mono text-xs opacity-60">&rarr;</span>
-            </Link>
-            <Link
-              href="/about"
-              className="text-sm text-text-tertiary transition-colors duration-micro hover:text-text-secondary"
-            >
-              How I think &rarr;
-            </Link>
-          </div>
-        </div>
+    <div>
+      {/* Hero: Two doors on a dark wall */}
+      <section className="bg-[var(--dark)] px-6 pb-24 pt-12 text-[var(--dark-ink)] sm:px-8 sm:pb-36 sm:pt-16">
+        <div className="mx-auto max-w-[1440px]">
+          <HeroReveal delay={0}>
+            <h1 className="mx-auto max-w-[18ch] text-center text-[clamp(34px,3.4vw,52px)] font-medium leading-[1.05] tracking-[-0.03em] text-[var(--dark-ink)]">
+              Software systems
+              <br />
+              built to ship.
+            </h1>
+          </HeroReveal>
 
-        <div
-          className="absolute bottom-8 left-12 right-12 sm:left-20 sm:right-20 lg:left-28 lg:right-28"
-          style={{ animation: 'drawLine 0.8s 0.85s both' }}
-        >
-          <div className="h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent shadow-[0_0_8px_rgba(59,130,246,0.15)]" />
+          <HeroReveal delay={0.08}>
+            <p className="mx-auto mt-6 max-w-[46ch] text-center text-[17px] leading-[1.45] text-[var(--dark-muted)]">
+              Jeeva M · Software Development Engineer in Chennai. Backend retrieval engines, MCP developer tools, and real-time systems.
+            </p>
+          </HeroReveal>
+
+          <HeroReveal delay={0.14}>
+            <div className="mt-14 flex justify-center gap-[14px] sm:mt-16 sm:gap-[80px]">
+              <Link
+                href="/projects"
+                className="group block w-[168px] sm:w-[280px]"
+              >
+                <div className="aspect-[3/4] w-full overflow-hidden bg-[var(--dark-surface)]">
+                  <img
+                    src="/images/noirlab-hq-server-racks-6v6a0404-cc.jpg"
+                    alt="Compute server racks representing production platforms and developer tools"
+                    width={1920}
+                    height={1280}
+                    decoding="async"
+                    className="qi-slow-drift h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
+                  />
+                </div>
+                <p className="mt-4 text-[17px] font-medium text-[var(--dark-ink)] sm:text-[22px]">
+                  Projects
+                </p>
+                <p className="mt-1 text-[14px] text-[var(--dark-muted)] sm:text-[17px]">
+                  AI platforms, MCP &amp; C++17
+                </p>
+              </Link>
+
+              <Link
+                href="/experience"
+                className="group block w-[168px] sm:w-[280px]"
+              >
+                <div className="aspect-[3/4] w-full overflow-hidden bg-[var(--dark-surface)]">
+                  <img
+                    src="/images/servers-in-a-rack.jpg"
+                    alt="Structured server rack representing production engineering internships"
+                    width={1886}
+                    height={2835}
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
+                  />
+                </div>
+                <p className="mt-4 text-[17px] font-medium text-[var(--dark-ink)] sm:text-[22px]">
+                  Experience
+                </p>
+                <p className="mt-1 text-[14px] text-[var(--dark-muted)] sm:text-[17px]">
+                  Zevaras, IISc &amp; HCLTech
+                </p>
+              </Link>
+            </div>
+          </HeroReveal>
         </div>
       </section>
 
-      {/* Featured Work — SYSTEMS label */}
-      <section className="relative px-6 py-16 sm:px-16 sm:py-24 lg:px-24">
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/10 to-transparent" />
-        <div className="mb-16 flex items-end justify-between">
-          <div>
-            <p className="font-mono text-xs tracking-widest text-text-tertiary">SYSTEMS</p>
-            <h2 className="mt-4 text-4xl font-semibold tracking-tight text-text-primary sm:text-5xl">
-              What I am building
-            </h2>
-          </div>
-          <Link href="/projects" className="hidden text-sm text-text-tertiary transition-colors duration-micro hover:text-text-secondary sm:block">
-            All projects &rarr;
-          </Link>
-        </div>
-        <div className="grid gap-6 lg:grid-cols-2">
-          {featured.map((project) => (
-            <ProjectCard key={project!.slug} project={project!} variant="featured" />
-          ))}
+      {/* Section 1: Quiet ledger + Live interactive instrument */}
+      <section id="work" className="mx-auto max-w-[1440px] px-6 py-20 sm:px-8 sm:py-24">
+        <div className="max-w-[640px] lg:ml-[18%]">
+          <Reveal>
+            <QuietLedger items={workItems} />
+          </Reveal>
+
+          <Reveal delay={0.08} className="mt-12">
+            <LiveInstrument />
+          </Reveal>
         </div>
       </section>
 
-      {/* Experience + Research — EVIDENCE + METHODOLOGY labels */}
-      <section className="grid gap-16 px-8 py-24 sm:px-16 lg:grid-cols-2 lg:px-24">
-        <div>
-          <p className="font-mono text-xs tracking-widest text-text-tertiary">EVIDENCE</p>
-          <h2 className="mt-4 text-3xl font-semibold tracking-tight text-text-primary">Where I have worked</h2>
-          <div className="mt-10"><Timeline entries={timelineEntries.slice(0, 4)} /></div>
-          <Link href="/experience" className="mt-6 inline-block text-sm text-text-tertiary transition-colors duration-micro hover:text-text-secondary">
-            Full timeline &rarr;
-          </Link>
-        </div>
-        <div>
-          <p className="font-mono text-xs tracking-widest text-text-tertiary">METHODOLOGY</p>
-          <h2 className="mt-4 text-3xl font-semibold tracking-tight text-text-primary">
-            Neuromorphic intrusion<br />detection
-          </h2>
-          <p className="mt-6 max-w-lg text-lg leading-relaxed text-text-secondary">
-            Applying Spiking Neural Networks to automotive CAN network security.
-            Detecting intrusions through voltage fingerprinting on resource-constrained embedded systems.
-          </p>
-          <div className="mt-6 space-y-2">
-            <p className="font-mono text-xs text-text-tertiary">Papers under review</p>
-            <p className="font-mono text-xs text-text-tertiary">Research conducted at IISc</p>
+      {/* Section 2: About — Side facts, wide paragraph */}
+      <section className="mx-auto max-w-[1440px] px-6 py-20 sm:px-8 sm:py-24">
+        <Reveal>
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[34%_1fr] lg:gap-0">
+            <div className="order-2 space-y-5 text-[14px] lg:order-1">
+              <div>
+                <p className="text-[var(--muted)]">Based in</p>
+                <p className="mt-0.5 font-medium text-[var(--ink)]">{profile.location}</p>
+              </div>
+              <div>
+                <p className="text-[var(--muted)]">Program</p>
+                <p className="mt-0.5 font-medium text-[var(--ink)]">
+                  M.Tech SE · VIT Chennai
+                </p>
+              </div>
+              <div>
+                <p className="text-[var(--muted)]">Academic standing</p>
+                <p className="mt-0.5 tabular-nums font-medium text-[var(--ink)]">
+                  {profile.education.cgpa} CGPA
+                </p>
+              </div>
+            </div>
+
+            <div className="order-1 max-w-[60ch] lg:order-2">
+              <h2 className="text-[32px] font-medium tracking-[-0.02em] text-[var(--ink)]">
+                Engineering practice
+              </h2>
+              <p className="mt-4 text-[22px] leading-[1.35] text-[var(--ink)]">
+                I work on the part after the demo: multi-tenant PostgreSQL and pgvector retrieval engines, local-first MCP developer tools, and zero-allocation C++17 navigation pipelines.
+              </p>
+            </div>
           </div>
-          <Link href="/research" className="mt-6 inline-flex items-center gap-2 text-sm text-accent transition-colors duration-micro hover:text-accent-hover">
-            View research &rarr;
-          </Link>
-        </div>
+        </Reveal>
+
+        <Reveal delay={0.08}>
+          <div className="mt-16 grid grid-cols-1 gap-10 lg:grid-cols-[34%_1fr] lg:gap-0">
+            <div>
+              <p className="text-[14px] font-medium text-[var(--muted)]">Record</p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 sm:gap-16">
+              <div>
+                <p className="mb-4 text-[14px] font-medium text-[var(--ink)]">Experience</p>
+                <ul className="space-y-3 text-[14px]">
+                  {experiences.map((exp) => (
+                    <li
+                      key={exp.organization}
+                      className="flex items-baseline justify-between gap-4"
+                    >
+                      <span className="text-[var(--ink)]">{exp.organization}</span>
+                      <span className="shrink-0 tabular-nums text-[var(--muted)]">
+                        {exp.startDate}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <p className="mb-4 text-[14px] font-medium text-[var(--ink)]">Recognition</p>
+                <ul className="space-y-3 text-[14px]">
+                  {achievements.map((ach) => (
+                    <li
+                      key={ach.id}
+                      className="flex items-baseline justify-between gap-4"
+                    >
+                      <span className="text-[var(--ink)]">{ach.title}</span>
+                      <span className="shrink-0 tabular-nums text-[var(--muted)]">
+                        {ach.year}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </Reveal>
       </section>
 
-      {/* Philosophy — systems ambition */}
-      <section className="border-t border-border-secondary px-6 py-16 sm:px-16 sm:py-24 lg:px-24">
-        <div className="mx-auto max-w-3xl">
-          <p className="text-center font-mono text-xs tracking-widest text-text-tertiary">PRINCIPLES</p>
-          <h2 className="mt-8 text-center text-5xl font-semibold tracking-tight text-text-primary">
-            I design systems,
-            <br />
-            <span className="text-accent">not just features.</span>
-          </h2>
-          <p className="mt-10 text-center text-lg leading-relaxed text-text-secondary">
-            Every project starts with architecture — understanding the problem,
-            designing the system, then building with intention. I believe the
-            best engineering happens before code is written, and the best
-            engineers think in systems that remain understandable as they grow.
-          </p>
-          <div className="mt-10 flex items-center justify-center gap-6">
-            <Link href="/about" className="text-sm text-text-tertiary transition-colors duration-micro hover:text-text-secondary">
-              How I think &rarr;
-            </Link>
-            <Link href="/contact" className="inline-flex items-center gap-2 rounded-xl bg-text-primary px-6 py-3 text-sm font-medium text-bg-primary transition-all duration-medium hover:bg-text-secondary active:scale-[0.98]">
-              Get in touch
-            </Link>
+      {/* Section 3: Proof — Plain names in columns on Cobalt field */}
+      <section className="bg-[var(--accent)] px-6 py-28 text-[var(--accent-ink)] sm:px-8 sm:py-32">
+        <Reveal>
+          <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-3">
+              <h2 className="text-[32px] font-medium leading-[1.1] tracking-[-0.02em]">
+                Core stack
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4 lg:col-span-9">
+              {proofColumns.map((col) => (
+                <div key={col.heading}>
+                  <p className="mb-3 text-[17px] font-normal text-white/80">
+                    {col.heading}
+                  </p>
+                  <ul className="space-y-1.5 text-[22px] leading-[1.4] text-white">
+                    {col.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
+        </Reveal>
+      </section>
+
+      {/* Section 4: Contact — Sentence, portrait, two links */}
+      <section className="mx-auto max-w-[1440px] px-6 pb-8 pt-32 sm:px-8 sm:pt-40">
+        <Reveal>
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+            <div className="lg:col-span-5">
+              <h2 className="sr-only">Contact</h2>
+              <p className="text-[22px] font-normal leading-[1.25] tracking-[-0.02em] text-[var(--ink)] sm:text-[32px] sm:leading-[1.15]">
+                Open to software engineering internships, backend roles, and AI infrastructure teams.
+              </p>
+            </div>
+
+            <div className="hidden lg:col-span-2 lg:block" />
+
+            <div className="flex items-start gap-6 lg:col-span-5 lg:gap-10">
+              <div className="h-[96px] w-[96px] shrink-0 overflow-hidden bg-[var(--surface)] sm:h-[160px] sm:w-[160px]">
+                <img
+                  src="/images/parrys-chennai.jpg"
+                  alt="Parrys Corner in Chennai, India"
+                  width={1920}
+                  height={3226}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+
+              <div>
+                <p className="text-[17px] font-medium text-[var(--ink)]">
+                  Start a conversation
+                </p>
+                <div className="mt-4 flex flex-col gap-2 text-[17px]">
+                  <a href={`mailto:${profile.email}`} className="qi-link w-fit">
+                    {profile.email}
+                  </a>
+                  <a
+                    href={profile.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="qi-link w-fit"
+                  >
+                    LinkedIn
+                  </a>
+                </div>
+                <p className="mt-5 text-[14px] text-[var(--muted)]">
+                  {profile.location} · {profile.replyTime}
+                </p>
+              </div>
+            </div>
+          </div>
+        </Reveal>
       </section>
     </div>
   );
