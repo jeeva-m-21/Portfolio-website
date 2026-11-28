@@ -7,7 +7,6 @@ import {
   proofColumns,
 } from '@/lib/projects';
 import { ProjectShowcase } from '@/components/features/ProjectShowcase';
-import { LiveInstrument } from '@/components/features/LiveInstrument';
 import { StackMarquee } from '@/components/features/StackMarquee';
 import { StackIcon } from '@/components/features/StackIcon';
 import { HeroReveal, Reveal } from '@/components/features/MotionPrimitives';
@@ -15,18 +14,18 @@ import { HeroReveal, Reveal } from '@/components/features/MotionPrimitives';
 export default function HomePage() {
   return (
     <div>
-      {/* Hero: Single-page SDE resume with technical server-rack background */}
+      {/* Hero: Single-page SDE resume with avionics HUD tech background */}
       <section
         aria-label="Introduction"
         className="relative overflow-hidden bg-[var(--dark)] px-6 py-24 text-[var(--dark-ink)] sm:px-8 sm:py-32"
       >
         <img
-          src="/images/noirlab-hq-server-racks-6v6a0404-cc.jpg"
-          alt="Compute server racks in a data center"
+          src="/images/sail-cockpit-interior-jsc2011-e-067676.jpg"
+          alt="Shuttle avionics integration laboratory flight deck displays"
           width={1920}
           height={1280}
           decoding="async"
-          className="qi-slow-drift pointer-events-none absolute inset-0 h-full w-full object-cover opacity-30"
+          className="qi-slow-drift pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25"
         />
         <div
           aria-hidden="true"
@@ -43,8 +42,8 @@ export default function HomePage() {
           </HeroReveal>
 
           <HeroReveal delay={0.08}>
-            <p className="mx-auto mt-5 max-w-[54ch] text-center text-[17px] leading-[1.45] text-[var(--dark-ink)]/85">
-              {profile.name} · {profile.role} · {profile.education.degree}, VIT Chennai ({profile.education.cgpa})
+            <p className="mx-auto mt-5 max-w-[50ch] text-center text-[17px] leading-[1.45] text-[var(--dark-ink)]/90">
+              {profile.name} · {profile.role} · {profile.location}
             </p>
             <p className="mx-auto mt-2 max-w-[52ch] text-center text-[15px] leading-[1.5] text-[var(--dark-muted)]">
               Backend retrieval engines, local-first MCP developer tools, and zero-allocation C++17 systems.
@@ -93,14 +92,14 @@ export default function HomePage() {
       {/* Moving tech stack marquee with official SVG icons */}
       <StackMarquee />
 
-      {/* Section 1: Experience, Education & Recognition */}
+      {/* Section 1: Experience, VIT Education & Recognition */}
       <section
         id="experience"
         aria-labelledby="experience-heading"
         className="mx-auto max-w-[1440px] px-6 py-20 sm:px-8 sm:py-24"
       >
         <Reveal>
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-[34%_1fr] lg:gap-12">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-[34%_1fr] lg:gap-16">
             <div className="space-y-8">
               <div>
                 <h2
@@ -118,7 +117,7 @@ export default function HomePage() {
                 <p className="font-medium text-[var(--ink)]">Education</p>
                 <p className="font-medium text-[var(--ink)]">{profile.education.institution}</p>
                 <p className="text-[var(--muted)]">{profile.education.degree}</p>
-                <p className="tabular-nums font-medium text-[var(--accent)]">
+                <p className="pt-1 tabular-nums font-medium text-[var(--accent)]">
                   {profile.education.cgpa} CGPA · {profile.education.graduation}
                 </p>
               </div>
@@ -144,11 +143,10 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="space-y-6">
+            <div className="space-y-10">
               {experiences.map((exp) => (
                 <article
                   key={`${exp.organization}-${exp.startDate}`}
-                  className="bg-[var(--surface)] p-6 sm:p-7"
                 >
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <h3 className="text-[22px] font-medium tracking-[-0.01em] text-[var(--ink)]">
@@ -172,11 +170,11 @@ export default function HomePage() {
                     ))}
                   </ul>
 
-                  <div className="mt-5 flex flex-wrap gap-2">
+                  <div className="mt-4 flex flex-wrap gap-2">
                     {exp.technologies.map((tech) => (
                       <span
                         key={tech}
-                        className="inline-flex items-center gap-1.5 bg-[var(--bg)] px-2.5 py-1 text-[13px] font-medium text-[var(--ink)]"
+                        className="inline-flex items-center gap-1.5 bg-[var(--surface)] px-2.5 py-1 text-[13px] font-medium text-[var(--ink)]"
                       >
                         <StackIcon name={tech} size={13} className="text-[var(--accent)]" />
                         {tech}
@@ -190,7 +188,7 @@ export default function HomePage() {
         </Reveal>
       </section>
 
-      {/* Section 2: Unified Project View + Interactive Hybrid RRF Demo */}
+      {/* Section 2: Unified Project Showcase (Live Deployed Apps + Systems) */}
       <section
         id="projects"
         aria-label="Projects"
@@ -198,22 +196,6 @@ export default function HomePage() {
       >
         <Reveal>
           <ProjectShowcase items={workItems} />
-        </Reveal>
-
-        <Reveal delay={0.08} className="mt-16">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-5">
-              <h3 className="text-[22px] font-medium tracking-[-0.01em] text-[var(--ink)]">
-                Live retrieval playground
-              </h3>
-              <p className="mt-2 max-w-[44ch] text-[16px] leading-[1.5] text-[var(--muted)]">
-                Interactive Reciprocal Rank Fusion ranker combining Dense vector search, BM25 keyword match, and Trigram similarity, built for production RAG pipelines.
-              </p>
-            </div>
-            <div className="lg:col-span-7">
-              <LiveInstrument />
-            </div>
-          </div>
         </Reveal>
       </section>
 
