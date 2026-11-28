@@ -1,250 +1,267 @@
-import type { ProjectMeta, ADREntry, ExperienceEntry } from '@/types';
+import type { WorkItem, ExperienceEntry, AchievementEntry } from '@/types';
 
-export const projects: ProjectMeta[] = [
+export const profile = {
+  name: 'Jeeva M',
+  role: 'Software Development Engineer',
+  headline: 'Software systems built to ship.',
+  subline:
+    'Integrated M.Tech in Software Engineering at VIT Chennai (9.07 CGPA). Building backend retrieval engines, MCP developer tools, and real-time systems.',
+  location: 'Chennai, India',
+  replyTime: 'Usually replies within 24 hours',
+  email: 'jeeva4772@gmail.com',
+  github: 'https://github.com/jeeva-m-21',
+  linkedin: 'https://www.linkedin.com/in/jeeva4772/',
+  resumeUrl: '/resume.pdf',
+  education: {
+    institution: 'Vellore Institute of Technology, Chennai',
+    degree: 'Integrated M.Tech in Software Engineering',
+    cgpa: '9.07 / 10.00',
+    graduation: 'Expected June 2028',
+  },
+};
+
+export const workItems: WorkItem[] = [
+  {
+    slug: 'lekt',
+    title: 'Lekt',
+    category: 'platforms',
+    kind: 'Editorial Paper Reader',
+    year: '2026',
+    summary:
+      'Reading-native arXiv preprint feed and progressive-disclosure paper reader combining fast hook-first triage with lossless primary-source depth.',
+    architecture:
+      'Daily ingestion pipeline producing structured Problem, Method, Results, and Limitations cards backed by a Next.js App Router reader.',
+    metrics: ['Live at lekt.jeeva.website', 'Daily arXiv ingest', 'Progressive disclosure UI'],
+    stack: ['TypeScript', 'Next.js', 'React', 'Tailwind CSS'],
+    image: '/images/noirlab-hq-server-racks-6v6a0404-cc.jpg',
+    imageAlt: 'Compute server racks powering automated literature ingestion',
+    imageWidth: 1920,
+    imageHeight: 1280,
+    github: 'https://github.com/jeeva-m-21/lekt',
+    liveUrl: 'https://lekt.jeeva.website/',
+  },
+  {
+    slug: 'orient',
+    title: 'Orient',
+    category: 'infrastructure',
+    kind: 'MCP Codebase Map',
+    year: '2026',
+    summary:
+      'Local-first, verified dual-audience project map eliminating comprehension debt for human developers and blind exploration for AI coding agents via Model Context Protocol.',
+    architecture:
+      'Three-layer trust architecture combining deterministic Tree-sitter symbol parsing, framework resolvers, and grounded narrative generation with zero telemetry.',
+    metrics: ['201 unit + 14 E2E tests', '100% local-first MCP', 'Zero telemetry'],
+    stack: ['TypeScript', 'MCP', 'Tree-sitter', 'Next.js'],
+    image: '/images/servers-in-a-rack.jpg',
+    imageAlt: 'Structured server rack wiring reflecting deterministic system topology',
+    imageWidth: 1886,
+    imageHeight: 2835,
+    github: 'https://github.com/jeeva-m-21/orient',
+  },
+  {
+    slug: 'shopfront',
+    title: 'Shopfront',
+    category: 'platforms',
+    kind: 'PostGIS + MCP Directory',
+    year: '2026',
+    summary:
+      'Chennai local business directory with natural language spatial search, two-stage PostgreSQL/PostGIS retrieval plus reranking, and an official MCP Registry server.',
+    architecture:
+      'Next.js 15 + PostgreSQL 16 / PostGIS 3.4 backend exposing both a web storefront and a stateless MCP endpoint for AI assistants.',
+    metrics: ['234/234 Vitest passing', 'Playwright E2E verified', 'Published on MCP Registry'],
+    stack: ['TypeScript', 'Next.js 15', 'PostGIS', 'MCP', 'Vitest'],
+    image: '/images/parrys-chennai.jpg',
+    imageAlt: 'Parrys Corner commercial district in Chennai',
+    imageWidth: 1920,
+    imageHeight: 3226,
+    github: 'https://github.com/jeeva-m-21/shopfront',
+    liveUrl: 'https://shopfront-rouge.vercel.app',
+  },
   {
     slug: 'researchos',
     title: 'ResearchOS',
-    description:
-      'A unified operating system for AI and ML research — combining experiment tracking, paper authoring, knowledge graphs, AI assistance, and offline-first SDK into one connected platform.',
-    status: 'in-development',
-    maturityLevel: 2,
-    technologies: [
-      'FastAPI', 'PostgreSQL', 'pgvector', 'Redis Streams', 'Hybrid Search',
-      'Hexagonal Architecture', 'DDD', 'Multi-Agent AI', 'Offline-First SDK',
-    ],
-    startedAt: '2025',
-    updatedAt: '2026-07',
-    links: { github: 'https://github.com/jeeva-m-21/ResearchOS' },
+    category: 'platforms',
+    kind: 'DDD Backend Platform',
+    year: '2026',
+    summary:
+      'Unified open-source platform for the AI/ML engineering lifecycle: experiment tracking, block-based notebooks, hybrid semantic search, and offline-first SDK.',
+    architecture:
+      'Domain-Driven Design with Hexagonal Architecture, single PostgreSQL + pgvector store with Row-Level Security, and Redis Streams event consumer groups.',
+    metrics: ['Hybrid vector + BM25 + trigram RRF', 'Redis Streams event bus', 'Kubernetes & Terraform ready'],
+    stack: ['Python', 'FastAPI', 'PostgreSQL', 'pgvector', 'Redis Streams', 'Next.js'],
+    image: '/images/triangular-wave-and-square-wave-on-oscilloscope.jpg',
+    imageAlt: 'Oscilloscope waveform representing deterministic signal and event telemetry',
+    imageWidth: 1498,
+    imageHeight: 1382,
+    github: 'https://github.com/jeeva-m-21/ResearchOS',
   },
   {
-    slug: 'forgemcu-studio',
-    title: 'ForgeMCU Studio',
-    description:
-      'Multi-agent AI platform that generates production-quality embedded firmware — architecture, drivers, testing, static analysis, and build validation — using LangGraph and MCP.',
-    status: 'prototype',
-    maturityLevel: 1,
-    technologies: [
-      'LangGraph', 'Multi-Agent', 'MCP', 'RAG', 'FastAPI',
-      'STM32', 'ESP32', 'React', 'WebSockets',
-    ],
-    startedAt: '2025',
-    updatedAt: '2026-07',
-    links: { github: 'https://github.com/jeeva-m-21/Cyberforce-submission-V2' },
+    slug: 'samsung-track3-pathfinder',
+    title: 'Path Finder ESKF',
+    category: 'infrastructure',
+    kind: 'C++17 Inertial Navigation',
+    year: '2026',
+    summary:
+      'High-performance, zero-allocation C++17 15-state Error-State Kalman Filter (ESKF) for IMU-only dead-reckoning under heavy sensor degradation.',
+    architecture:
+      'Deterministic single-thread C++17 estimator with zero dynamic heap allocation in the hot loop, benchmarked across 50 degraded trajectory runs.',
+    metrics: ['2.102 m ATE RMSE', '12.80 ms/s single-core latency', '23.52 MB peak RSS'],
+    stack: ['C++17', 'Python', '15-State ESKF', 'IMU Dead-Reckoning'],
+    image: '/images/foucault-s-gyroscope-astronomie-populaire.jpg',
+    imageAlt: 'Archival engraving of Foucault gyroscope illustrating inertial orientation',
+    imageWidth: 1916,
+    imageHeight: 2896,
+    github: 'https://github.com/jeeva-m-21/samsung-track3-pathfinder',
   },
   {
-    slug: 'zevaras',
-    title: 'Zevaras Legal AI',
-    description:
-      'Production RAG platform for legal document intelligence — hybrid retrieval with query rewriting, cross-encoder reranking, and multi-provider LLM abstraction on AWS Bedrock.',
-    status: 'production',
-    maturityLevel: 4,
-    technologies: [
-      'FastAPI', 'PostgreSQL', 'pgvector', 'AWS Bedrock', 'Hybrid RAG',
-      'Cross Encoder', 'Docker', 'Streaming APIs',
-    ],
-    startedAt: '2024',
-    updatedAt: '2025',
-  },
-  {
-    slug: 'leaf-segmentation',
-    title: 'Leaf Segmentation',
-    description:
-      'Lightweight YOLOv8 Nano model for precision agriculture — 3.1M parameters, 78ms latency on Snapdragon 855, deployed for drone-based field analysis.',
-    status: 'production',
-    maturityLevel: 4,
-    technologies: [
-      'YOLOv8', 'PyTorch', 'Edge AI', 'Computer Vision',
-      'Raspberry Pi', 'Drone Deployment',
-    ],
-    startedAt: '2025',
-    updatedAt: '2025',
-  },
-];
-
-export const decisions: ADREntry[] = [
-  {
-    id: 'ADR-001',
-    title: 'Hexagonal Architecture with DDD',
-    project: 'ResearchOS',
-    date: '2025',
-    context:
-      'ResearchOS manages complex research objects — Experiments, Runs, Notebooks, Papers, Datasets, Models, Artifacts — each with rich business logic. The system must remain testable and allow replacing databases, AI providers, and APIs without modifying core logic.',
-    alternatives: [
-      'MVC with Fat Services — rejected: business logic leaks into services, hard to test independently',
-      'Microservices — rejected: operational complexity outweighs benefits for the current scale',
-      'Hexagonal Architecture with DDD — selected: business logic isolated in domain layer, infrastructure behind interfaces',
-    ],
-    decision:
-      'Use Domain-Driven Design with Hexagonal Architecture (Ports and Adapters). Each research object is an Aggregate Root. Business logic lives in the domain layer. Infrastructure implements interfaces defined by the domain. Dependency direction: API → Application → Domain. Infrastructure depends on domain, never the reverse.',
-    consequences: {
-      positive: [
-        'Replace databases, AI providers, and APIs without modifying business logic',
-        'Domain logic is fully testable without infrastructure',
-        'Clear bounded contexts prevent coupling between research modules',
-      ],
-      negative: [
-        'More files and indirection than a simple MVC approach',
-        'Team must understand DDD patterns to contribute effectively',
-        'Interface definitions require upfront design investment',
-      ],
-    },
-    reflection:
-      'The upfront cost of Hexagonal Architecture is real but pays off within weeks. When we needed to swap embedding providers, it was a single adapter change with zero domain code touched.',
-  },
-  {
-    id: 'ADR-002',
-    title: 'PostgreSQL as the Single Database',
-    project: 'ResearchOS',
-    date: '2025',
-    context:
-      'ResearchOS needs vector search, full-text search, JSON document storage, relational queries, and row-level security. Using multiple specialized databases would increase operational complexity.',
-    alternatives: [
-      'PostgreSQL + Elasticsearch + Redis — rejected: three systems to operate, synchronize, and debug',
-      'PostgreSQL + ChromaDB — rejected: two vector stores, synchronization complexity',
-      'PostgreSQL only — selected: pgvector for vectors, built-in FTS, JSONB for documents, RLS for security',
-    ],
-    decision:
-      'Use PostgreSQL as the single database. pgvector handles vector search. Built-in full-text search handles keyword queries. JSONB stores flexible document structures. Row-Level Security enforces multi-tenant isolation. Extensions provide additional capabilities without additional infrastructure.',
-    consequences: {
-      positive: [
-        'Single database to operate, backup, and monitor',
-        'Vector and keyword search in the same query with JOINs',
-        'Row-Level Security provides multi-tenant isolation at the database level',
-      ],
-      negative: [
-        'pgvector performance may not match dedicated vector databases at extreme scale',
-        'Full-text search lacks advanced features of Elasticsearch',
-        'Single database is a single point of failure (mitigated by replication)',
-      ],
-    },
-  },
-  {
-    id: 'ADR-003',
-    title: 'Hybrid Search with RRF Fusion',
-    project: 'ResearchOS',
-    date: '2025',
-    context:
-      'Research requires finding papers, experiments, and notes by both semantic meaning and exact keywords. Pure vector search misses keyword-heavy queries. Pure BM25 misses semantic similarity.',
-    alternatives: [
-      'Vector search only — rejected: poor recall for keyword-heavy queries like "transformer architecture 2017"',
-      'BM25 only — rejected: misses semantically related content with different vocabulary',
-      'Hybrid with RRF — selected: combines vector, BM25, and trigram search with Reciprocal Rank Fusion',
-    ],
-    decision:
-      'Implement hybrid search combining three retrieval methods: dense vector search (semantic), BM25 (keyword), and trigram search (fuzzy). Results are merged using Reciprocal Rank Fusion for final ranking. The objective is maximizing recall while maintaining precision.',
-    consequences: {
-      positive: [
-        'Significantly better retrieval quality than any single method',
-        'Handles both semantic queries and exact keyword searches',
-        'Trigram search catches typos and partial matches',
-      ],
-      negative: [
-        'Three retrieval methods means three times the computational cost per query',
-        'RRF parameters require tuning for each domain',
-        'More complex to debug when search quality issues arise',
-      ],
-    },
-  },
-  {
-    id: 'ADR-004',
-    title: 'Redis Streams for Event Architecture',
-    project: 'ResearchOS',
-    date: '2025',
-    context:
-      'Every state change in ResearchOS must emit domain events for projections, notifications, embedding generation, and audit logging. The event system needs consumer groups, retry, ordering, and dead letter queues.',
-    alternatives: [
-      'Kafka — rejected: operational complexity too high for current scale',
-      'Simple message queue — rejected: no consumer groups, no replay, no ordering guarantees',
-      'Redis Streams — selected: consumer groups, retry, ordering, dead letter queues without Kafka infrastructure',
-    ],
-    decision:
-      'Use Redis Streams for the event architecture. Domain events flow through streams to consumer groups. Each consumer group processes events independently — projections, notifications, embedding generation, audit logging. Failed events route to dead letter queues for inspection and replay.',
-    consequences: {
-      positive: [
-        'Consumer groups enable independent processing of the same event stream',
-        'Event replay enables rebuilding projections from history',
-        'Dead letter queues capture failures without blocking the stream',
-      ],
-      negative: [
-        'Redis Streams are memory-backed — requires sufficient RAM for event volume',
-        'Not as battle-tested as Kafka for extreme-scale event streaming',
-        'Consumer group management requires careful monitoring',
-      ],
-    },
+    slug: 'heatscape-gcc',
+    title: 'HeatScape GCC',
+    category: 'platforms',
+    kind: 'Geospatial ML Planner',
+    year: '2026',
+    summary:
+      'Spatiotemporal urban heat intelligence and capital intervention planner across 15 zones and 200 wards of Greater Chennai Corporation.',
+    architecture:
+      'FastAPI + PostGIS backend paired with XGBoost thermal risk scoring and a Next.js + MapLibre GL interactive ward planner.',
+    metrics: ['15 Zones · 200 Wards', 'FastAPI + PostGIS + XGBoost', 'Docker Compose ready'],
+    stack: ['TypeScript', 'Next.js', 'FastAPI', 'PostGIS', 'XGBoost'],
+    image: '/images/chennai-train-station.jpg',
+    imageAlt: 'Urban transit architecture in Chennai',
+    imageWidth: 1920,
+    imageHeight: 1349,
+    github: 'https://github.com/jeeva-m-21/HeatScape-GCC',
   },
 ];
 
 export const experiences: ExperienceEntry[] = [
   {
-    organization: 'Indian Institute of Science (IISc)',
-    role: 'AI/ML Research Intern',
-    startDate: '2025',
-    endDate: '2025',
+    organization: 'Zevaras',
+    role: 'Software Development Engineer Intern',
+    location: 'Chennai, India',
+    startDate: 'May 2026',
+    endDate: 'July 2026',
     contributions: [
-      'Developed YOLOv8 Nano segmentation models for precision agriculture — 3.1M parameters, 78ms latency',
-      'Created and annotated dataset of 358 RGB images with 4,812 polygon masks using Roboflow',
-      'Optimized model for edge deployment on Snapdragon 855 and Raspberry Pi',
-      'Achieved mAP@0.5 of 0.674 and mAP@0.5:0.95 of 0.543 across field conditions',
+      'Built and deployed a FastAPI-based RAG platform serving an internal legal knowledge base across PDF, DOCX, TXT, and Markdown with per-conversation isolation.',
+      'Combined dense vector search, BM25 keyword search, Reciprocal Rank Fusion, and a BGE cross-encoder reranker.',
+      'Designed a provider interface switching between Amazon Nova, Claude, and DeepSeek without modifying application logic.',
+      'Migrated from ChromaDB to PostgreSQL (pgvector) for production deployment, consolidating data services.',
     ],
-    learnings: [
-      'Deepened understanding of model optimization for resource-constrained edge devices',
-      'Learned rigorous experimental methodology and evaluation frameworks',
-      'Gained experience with full ML pipeline — data collection, annotation, training, deployment',
+    technologies: ['FastAPI', 'PostgreSQL', 'pgvector', 'AWS Bedrock', 'RRF', 'BGE Reranker'],
+  },
+  {
+    organization: 'Indian Institute of Science (IISc), Bangalore',
+    role: 'AI/ML Engineering Intern · M.S. Bobji Lab',
+    location: 'Bangalore, India',
+    startDate: 'May 2025',
+    endDate: 'June 2025',
+    contributions: [
+      'Built and trained a 3.1M-parameter YOLOv8 Nano segmentation model on 358 field images and 4,812 annotated leaf polygons.',
+      'Reached 0.674 mAP@0.5 and 0.543 mAP@0.5:0.95 under leaf overlap, occlusion, and varying field illumination.',
+      'Reduced inference latency to 78 ms on a Qualcomm Snapdragon 855 for near real-time drone crop monitoring.',
     ],
-    technologies: ['YOLOv8', 'Python', 'PyTorch', 'Edge AI', 'Computer Vision'],
+    technologies: ['PyTorch', 'YOLOv8', 'OpenCV', 'Edge AI', 'Snapdragon 855'],
   },
   {
     organization: 'HCLTech',
     role: 'Software Engineering Intern',
+    location: 'Chennai, India',
     startDate: '2024',
     endDate: '2024',
     contributions: [
-      'Contributed to enterprise-scale software development projects',
-      'Collaborated within cross-functional engineering teams',
-      'Applied software engineering best practices in a professional environment',
+      'Contributed to enterprise-scale software development projects within cross-functional engineering teams.',
+      'Applied structured code review, testing, and documentation practices across large codebases.',
     ],
-    learnings: [
-      'Learned enterprise development workflows and code review processes',
-      'Gained experience in professional team collaboration',
-      'Understood the role of documentation and testing in large codebases',
-    ],
-    technologies: ['Enterprise Development', 'Software Engineering', 'CI/CD'],
-  },
-  {
-    organization: 'Zevaras',
-    role: 'Software Engineer',
-    startDate: '2024',
-    endDate: '2025',
-    contributions: [
-      'Built production RAG platform for legal document intelligence with hybrid retrieval',
-      'Implemented query rewriting, dense retrieval, BM25, RRF fusion, and cross-encoder reranking',
-      'Designed multi-provider LLM abstraction layer on AWS Bedrock supporting Nova, Claude, and DeepSeek',
-      'Developed FastAPI backend with PostgreSQL, pgvector, Docker, and streaming APIs',
-    ],
-    learnings: [
-      'Designed production-oriented architectures under startup velocity constraints',
-      'Gained deep experience with hybrid search, reranking, and retrieval optimization',
-      'Developed provider abstraction patterns reusable across multiple projects',
-    ],
-    technologies: ['FastAPI', 'PostgreSQL', 'pgvector', 'AWS Bedrock', 'RAG', 'Docker'],
+    technologies: ['Software Engineering', 'CI/CD', 'Enterprise Systems'],
   },
 ];
 
-export const achievements = [
+export const achievements: AchievementEntry[] = [
   {
     id: 'hackathon',
-    title: 'First Prize',
-    subtitle: 'HCLTech Embedded Systems Hackathon',
-    date: '2024',
+    title: 'First Prize · HCLTech Embedded Systems Hackathon',
+    subtitle: 'AI-assisted firmware generation for ESP32 & Arduino',
+    year: '2024',
     description:
-      'Built AI-assisted code generation for embedded systems using ESP32 and Arduino. The project demonstrated practical AI application in resource-constrained environments.',
+      'Built an AI-assisted embedded code generation workflow for resource-constrained microcontrollers.',
   },
   {
     id: 'merit',
-    title: 'Merit Student Award',
-    subtitle: 'VIT Chennai — Awarded Twice',
-    date: 'Multiple Semesters',
+    title: 'Merit Student Award (Twice) · VIT Chennai',
+    subtitle: 'Integrated M.Tech in Software Engineering',
+    year: '2024–2025',
     description:
-      'Recognized for academic excellence across multiple semesters in the Integrated M.Tech Software Engineering program.',
+      'Awarded twice for academic excellence (9.07 / 10.00 CGPA).',
+  },
+  {
+    id: 'acm',
+    title: 'Coordinator · Frontend Kickstart',
+    subtitle: 'Office of Student Welfare, ACM VIT Chapter',
+    year: '2024',
+    description:
+      'Organized and mentored hands-on frontend engineering sessions for undergraduate students.',
+  },
+];
+
+export const proofColumns = [
+  {
+    heading: 'Languages',
+    items: ['Python', 'TypeScript', 'C / C++17', 'Java', 'SQL'],
+  },
+  {
+    heading: 'Backend & AI',
+    items: ['FastAPI', 'Next.js', 'PyTorch', 'LangGraph', 'MCP', 'BGE Reranking'],
+  },
+  {
+    heading: 'Data & Infra',
+    items: ['PostgreSQL', 'pgvector', 'PostGIS', 'Redis Streams', 'Docker', 'Kubernetes'],
+  },
+  {
+    heading: 'Quality & Edge',
+    items: ['Vitest', 'Playwright', 'Tree-sitter', 'YOLOv8', '15-State ESKF'],
+  },
+];
+
+export const imageCredits = [
+  {
+    title: 'Triangular wave and square wave on oscilloscope screen',
+    author: 'User:Xato',
+    licence: 'CC0',
+    licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en',
+    pageUrl: 'https://commons.wikimedia.org/wiki/File:Triangular_wave_and_square_wave_on_oscilloscope_screen.jpg',
+  },
+  {
+    title: 'Parrys, Chennai',
+    author: 'Abinayasekar357',
+    licence: 'CC0',
+    licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en',
+    pageUrl: 'https://commons.wikimedia.org/wiki/File:Parrys,_Chennai.jpg',
+  },
+  {
+    title: 'Chennai train station',
+    author: 'Arian Zwegers / MrPanyGoff',
+    licence: 'CC BY 2.0',
+    licenceUrl: 'https://creativecommons.org/licenses/by/2.0',
+    pageUrl: 'https://commons.wikimedia.org/wiki/File:Chennai_train_station.jpg',
+  },
+  {
+    title: "Foucault's gyroscope, Astronomie populaire",
+    author: 'Camille Flammarion',
+    licence: 'Public Domain',
+    licenceUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+    pageUrl: 'https://commons.wikimedia.org/wiki/File:Foucault%27s_gyroscope,_Astronomie_populaire.jpg',
+  },
+  {
+    title: 'NOIRLab HQ Server Racks (6V6A0404-CC)',
+    author: 'NOIRLab/NSF/AURA/T. Slovinský',
+    licence: 'CC BY 4.0',
+    licenceUrl: 'https://creativecommons.org/licenses/by/4.0/',
+    pageUrl: 'https://commons.wikimedia.org/w/index.php?curid=134195917',
+  },
+  {
+    title: 'Servers in a Rack',
+    author: 'Abigor',
+    licence: 'CC BY-SA 3.0',
+    licenceUrl: 'https://creativecommons.org/licenses/by-sa/3.0',
+    pageUrl: 'https://commons.wikimedia.org/wiki/File:Servers_in_a_Rack.jpg',
   },
 ];

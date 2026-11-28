@@ -1,35 +1,18 @@
 import type { Metadata } from 'next';
-import { Inter, JetBrains_Mono } from 'next/font/google';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { SkipToContent } from '@/components/layout/SkipToContent';
 import { CommandPalette } from '@/components/features/CommandPalette';
-import { ToastContainer } from '@/components/ui/Toast';
-import { AmbientTopology } from '@/components/features/AmbientTopology';
 import '@/styles/globals.css';
-
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-  weight: ['400', '500', '600'],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-jetbrains-mono',
-  display: 'swap',
-  weight: ['400', '500'],
-});
 
 export const metadata: Metadata = {
   title: {
-    default: 'Portfolio — Systems Engineer',
-    template: '%s — Portfolio',
+    default: 'Jeeva M — Software Development Engineer',
+    template: '%s — Jeeva M',
   },
   description:
-    'Systems engineer building AI-native systems for research and operations.',
-  metadataBase: new URL('https://jeeva-m.vercel.app'),
+    'Software Development Engineer in Chennai building backend retrieval engines, MCP developer tools, and real-time systems.',
+  metadataBase: new URL('https://www.jeeva.website'),
 };
 
 export default function RootLayout({
@@ -38,23 +21,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable} dark`}
-      suppressHydrationWarning
-    >
-      <body className="relative min-h-screen bg-bg-primary text-text-primary antialiased">
-        <AmbientTopology />
-        <div className="relative z-10">
-          <SkipToContent />
-          <Navbar />
-          <main id="main-content" className="pt-14">
-            {children}
-          </main>
-          <Footer />
-        </div>
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://api.fontshare.com" />
+        <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="anonymous" />
+        <link
+          href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="min-h-screen bg-[var(--bg)] text-[var(--ink)] antialiased selection:bg-[var(--accent)] selection:text-[var(--accent-ink)]">
+        <SkipToContent />
+        <Navbar />
+        <main id="main-content">{children}</main>
+        <Footer />
         <CommandPalette />
-        <ToastContainer />
       </body>
     </html>
   );

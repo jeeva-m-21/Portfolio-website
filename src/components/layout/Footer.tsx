@@ -1,41 +1,70 @@
 import Link from 'next/link';
+import { profile, imageCredits } from '@/lib/projects';
 
 export function Footer() {
-  const year = new Date().getFullYear();
-
   return (
-    <footer className="relative border-t border-border-secondary">
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/10 to-transparent" />
-      <div className="mx-auto flex max-w-wide flex-col gap-6 px-8 py-12 sm:flex-row sm:items-start sm:justify-between sm:px-16 lg:px-24">
-        <div>
-          <p className="text-sm font-semibold tracking-tight text-text-primary">Portfolio</p>
-                    <p className="mt-4 text-xs text-text-tertiary">&copy; {year}</p>
-        </div>
-        <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 sm:gap-8">
-          <div>
-            <p className="font-mono text-[10px] uppercase tracking-widest text-text-disabled">Navigate</p>
-            <div className="mt-3 space-y-2">
-              <Link href="/projects" className="block text-sm text-text-tertiary transition-colors duration-micro hover:text-text-secondary">Work</Link>
-              <Link href="/about" className="block text-sm text-text-tertiary transition-colors duration-micro hover:text-text-secondary">About</Link>
-              <Link href="/contact" className="block text-sm text-text-tertiary transition-colors duration-micro hover:text-text-secondary">Contact</Link>
-            </div>
-          </div>
-          <div>
-            <p className="font-mono text-[10px] uppercase tracking-widest text-text-disabled">Platform</p>
-            <div className="mt-3 space-y-2">
-              <Link href="/state" className="block text-sm text-text-tertiary transition-colors duration-micro hover:text-text-secondary">State</Link>
-              <a href="https://github.com/jeeva-m-21" target="_blank" rel="noopener noreferrer" className="block text-sm text-text-tertiary transition-colors duration-micro hover:text-text-secondary">GitHub</a>
-            </div>
-          </div>
-          <div>
-            <p className="font-mono text-[10px] uppercase tracking-widest text-text-disabled">Projects</p>
-            <div className="mt-3 space-y-2">
-              <Link href="/projects/researchos" className="block text-sm text-text-tertiary transition-colors duration-micro hover:text-text-secondary">ResearchOS</Link>
-              <Link href="/projects/ai-incident-os" className="block text-sm text-text-tertiary transition-colors duration-micro hover:text-text-secondary">AI Incident OS</Link>
-            </div>
-          </div>
-        </div>
+    <footer className="mx-auto max-w-[1440px] px-6 pb-8 pt-[20svh] sm:px-8 sm:pt-[28svh]">
+      <div className="grid grid-cols-1 gap-4 text-[15px] md:grid-cols-[1fr_auto_1fr] md:items-baseline">
+        <p className="text-[var(--muted)]">
+          Jeeva M · Software Development Engineer
+        </p>
+
+        <nav aria-label="Footer" className="flex flex-wrap gap-6 text-[var(--ink)]">
+          <a
+            href={profile.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="qi-link"
+          >
+            GitHub
+          </a>
+          <a
+            href={profile.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="qi-link"
+          >
+            LinkedIn
+          </a>
+          <a href={`mailto:${profile.email}`} className="qi-link">
+            Email
+          </a>
+          <Link href="/resume.pdf" target="_blank" className="qi-link">
+            Resume
+          </Link>
+        </nav>
+
+        <p className="tabular-nums text-[var(--muted)] md:text-right">
+          2026 · Chennai
+        </p>
       </div>
+
+      <p className="mt-8 max-w-[78ch] text-[14px] leading-relaxed text-[var(--muted)]">
+        Pictures:{' '}
+        {imageCredits.map((c, idx) => (
+          <span key={c.title}>
+            <a
+              href={c.pageUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2 hover:text-[var(--ink)]"
+            >
+              “{c.title}”
+            </a>{' '}
+            by {c.author},{' '}
+            <a
+              href={c.licenceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2 hover:text-[var(--ink)]"
+            >
+              {c.licence}
+            </a>
+            , via Wikimedia Commons
+            {idx < imageCredits.length - 1 ? '; ' : '.'}
+          </span>
+        ))}
+      </p>
     </footer>
   );
 }

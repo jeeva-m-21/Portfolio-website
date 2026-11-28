@@ -1,67 +1,83 @@
 import type { Metadata } from 'next';
-import { ExternalLink } from '@/components/ui/ExternalLink';
-import { CopyButton } from '@/components/ui/CopyButton';
+import Link from 'next/link';
+import { profile } from '@/lib/projects';
+import { HeroReveal, Reveal } from '@/components/features/MotionPrimitives';
 
 export const metadata: Metadata = {
   title: 'Contact',
-  description: 'Get in touch — open to engineering roles, research collaborations, and interesting problems.',
+  description: 'Direct contact channels for Jeeva M — email, GitHub, LinkedIn, and resume.',
 };
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen">
-      <section className="px-6 pb-12 pt-6 sm:px-16 lg:px-24 lg:pt-24">
-        <p className="font-mono text-sm tracking-widest text-accent">CONTACT</p>
-        <h1 className="mt-8 max-w-4xl text-6xl font-semibold leading-none tracking-tight text-text-primary sm:text-7xl">
-          Let us build
-          <br />
-          <span className="text-accent">something together.</span>
+    <div className="mx-auto max-w-[1440px] px-6 pb-16 pt-12 sm:px-8 sm:pt-20">
+      <HeroReveal>
+        <h1 className="max-w-[18ch] text-[clamp(32px,4vw,56px)] font-medium leading-[1.05] tracking-[-0.03em] text-[var(--ink)]">
+          Get in touch
         </h1>
-        <p className="mt-10 max-w-2xl text-xl leading-relaxed text-text-secondary">
-          Currently open to engineering roles, research collaborations, and
-          interesting problems in AI systems and infrastructure.
+        <p className="mt-5 max-w-[52ch] text-[18px] leading-[1.5] text-[var(--muted)]">
+          Open to software engineering internships, backend roles, and AI infrastructure teams.
         </p>
-      </section>
+      </HeroReveal>
 
-      <section className="border-t border-border-secondary/50 px-8 py-16 sm:px-16 lg:px-24">
-        <div className="grid gap-6 lg:grid-cols-3">
-          {/* Email */}
-          <div className="rounded-xl border border-border-secondary bg-bg-secondary p-8">
-            <p className="font-mono text-[10px] uppercase tracking-widest text-text-tertiary">Primary</p>
-            <h2 className="mt-3 text-xl font-semibold text-text-primary">Email</h2>
-            <p className="mt-3 text-sm leading-relaxed text-text-secondary">The best way to reach me. I typically respond within 24 hours.</p>
-            <div className="mt-5 flex items-center gap-3">
-              <a href="mailto:jeeva4772@gmail.com" className="font-mono text-sm text-accent transition-colors duration-micro hover:text-accent-hover">jeeva4772@gmail.com</a>
-              <CopyButton value="jeeva4772@gmail.com" label="Copy" />
+      <Reveal delay={0.08}>
+        <div className="mt-20 grid grid-cols-1 gap-12 lg:grid-cols-12">
+          <div className="space-y-6 lg:col-span-6">
+            <div className="bg-[var(--surface)] p-6">
+              <p className="text-[14px] text-[var(--muted)]">Email</p>
+              <a href={`mailto:${profile.email}`} className="qi-link mt-1 inline-block text-[20px] font-medium">
+                {profile.email}
+              </a>
             </div>
-            <p className="mt-4 flex items-center gap-2 font-mono text-[10px] text-accent">
-              <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent" />
-              Typically responds within 24h
+
+            <div className="bg-[var(--surface)] p-6">
+              <p className="text-[14px] text-[var(--muted)]">GitHub</p>
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="qi-link mt-1 inline-block text-[20px] font-medium"
+              >
+                github.com/jeeva-m-21
+              </a>
+            </div>
+
+            <div className="bg-[var(--surface)] p-6">
+              <p className="text-[14px] text-[var(--muted)]">LinkedIn</p>
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="qi-link mt-1 inline-block text-[20px] font-medium"
+              >
+                linkedin.com/in/jeeva4772
+              </a>
+            </div>
+
+            <div className="bg-[var(--surface)] p-6">
+              <p className="text-[14px] text-[var(--muted)]">Resume</p>
+              <Link href="/resume.pdf" target="_blank" className="qi-link mt-1 inline-block text-[20px] font-medium">
+                Download PDF
+              </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5 lg:col-start-8">
+            <div className="aspect-[4/5] w-full overflow-hidden bg-[var(--surface)]">
+              <img
+                src="/images/parrys-chennai.jpg"
+                alt="Parrys Corner in Chennai, India"
+                width={1920}
+                height={3226}
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <p className="mt-3 text-[14px] text-[var(--muted)]">
+              {profile.location} · {profile.replyTime}
             </p>
           </div>
-
-          {/* Profiles */}
-          <div className="rounded-xl border border-border-secondary bg-bg-secondary p-8">
-            <p className="font-mono text-[10px] uppercase tracking-widest text-text-tertiary">Profiles</p>
-            <h2 className="mt-3 text-xl font-semibold text-text-primary">Find me elsewhere</h2>
-            <div className="mt-5 space-y-3">
-              <div><ExternalLink href="https://github.com/jeeva-m-21">GitHub — jeeva-m-21</ExternalLink></div>
-              <div><ExternalLink href="https://www.linkedin.com/in/jeeva4772/">LinkedIn — jeeva4772</ExternalLink></div>
-              <div><ExternalLink href="/resume.pdf">Download Resume (PDF)</ExternalLink></div>
-            </div>
-          </div>
-
-          {/* Location & Phone */}
-          <div className="rounded-xl border border-border-secondary bg-bg-secondary p-8">
-            <p className="font-mono text-[10px] uppercase tracking-widest text-text-tertiary">Location</p>
-            <h2 className="mt-3 text-xl font-semibold text-text-primary">Chennai, India</h2>
-            <p className="mt-3 text-sm leading-relaxed text-text-secondary">Based in Chennai, Tamil Nadu. Open to remote and hybrid opportunities worldwide.</p>
-            <div className="mt-5">
-              <p className="font-mono text-sm text-text-secondary">+91 9445737120</p>
-            </div>
-          </div>
         </div>
-      </section>
+      </Reveal>
     </div>
   );
 }
