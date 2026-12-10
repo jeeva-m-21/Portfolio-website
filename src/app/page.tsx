@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { ArrowRight, ArrowUpRight, Check, FileText, Mail, MapPin, GraduationCap, Trophy } from 'lucide-react';
-import { recent, profile, lekt, kenwise, projects, experiences, achievements, skills, imageCredits, type Featured } from '@/lib/projects';
+import { npmDownloads, recent, profile, lekt, kenwise, projects, experiences, achievements, skills, imageCredits, type Featured } from '@/lib/projects';
 import { Reveal, CountUp } from '@/components/motion';
 import { Gallery, type Shot } from '@/components/Gallery';
 import { Icon, Tag, GithubMark, LinkedinMark } from '@/components/Icon';
@@ -84,7 +84,14 @@ function FeaturedProject({ p, shots, index }: { p: Featured; shots: Shot[]; inde
   );
 }
 
-export default function HomePage() {
+export const revalidate = 86400;
+
+export default async function HomePage() {
+  const [codemodDownloads, kenwiseDownloads] = await Promise.all([
+    npmDownloads('prisma-v8-codemod', 2025),
+    npmDownloads('kenwise', 625),
+  ]);
+  const kenwiseLive = { ...kenwise, metrics: kenwise.metrics.map((m) => (m.label.startsWith('npm downloads') ? { ...m, value: kenwiseDownloads.toLocaleString('en-US') } : m)) };
   return (
     <>
       {/* Intro */}
@@ -100,7 +107,7 @@ export default function HomePage() {
                 I build backend and AI systems, and I care most about the part that comes after the demo: tests, evals and numbers that show the thing actually works.
               </p>
               <p>
-                Lately I&rsquo;ve shipped <a href="#lekt" className="link">Lekt</a>, a research feed that fact-checks its own AI summaries, and <a href="#kenwise" className="link">Kenwise</a>, an MCP tool that cut a coding agent&rsquo;s cost by 43%. I won first prize at the <a href="#hackathon" className="link">HCLTech hackathon</a>, and I&rsquo;ve had <a href="#open-source" className="link">pull requests merged</a> into Apache Polaris and ClickHouse.
+                Lately I&rsquo;ve shipped <a href="#lekt" className="link">Lekt</a>, a research feed that fact-checks its own AI summaries, and <a href="#kenwise" className="link">Kenwise</a>, an MCP tool that cut a coding agent&rsquo;s cost by 43%. I maintain <a href="#maintainer" className="link">prisma-v8-codemod</a>, a Prisma 7 → 8 migration tool on npm. I won first prize at the <a href="#hackathon" className="link">HCLTech hackathon</a>, and I&rsquo;ve had <a href="#open-source" className="link">pull requests merged</a> into Apache Polaris and ClickHouse.
               </p>
               <p>I&rsquo;m studying for an integrated M.Tech in Software Engineering at VIT Chennai (9.07 CGPA).</p>
             </div>
@@ -131,11 +138,11 @@ export default function HomePage() {
       <section id="projects" className="mx-auto max-w-[1160px] scroll-mt-16 border-t border-[var(--line)] px-5 py-24">
         <SectionHead eyebrow="Selected work" title="Two projects I built end to end." sub="Both are public, tested and running. Every number comes from the repo's own evals and benchmarks." />
         <FeaturedProject p={lekt} shots={lektShots} index={0} />
-        <FeaturedProject p={kenwise} shots={kenwiseShots} index={1} />
+        <FeaturedProject p={kenwiseLive} shots={kenwiseShots} index={1} />
       </section>
 
       <Hackathon />
-      <OpenSource />
+      <OpenSource codemodDownloads={codemodDownloads} />
 
       <section id="more" className="border-y border-[var(--line)] bg-[var(--bg-soft)] py-24">
         <div className="mx-auto max-w-[1160px] px-5">

@@ -76,7 +76,7 @@ export const kenwise: Featured = {
     { value: '−43%', label: 'agent cost across 17 tasks (95% CI −54% to −22%)' },
     { value: '53→15', label: 'tool calls per orientation question' },
     { value: '204', label: 'passing tests across 31 files' },
-    { value: '0', label: 'network listeners, stdio only' },
+    { value: '625', label: 'npm downloads in the last 30 days' },
   ],
   highlights: [
     'Benchmarked A/B on the documenso repository with a real agent loop; reports confidence intervals and the results that were not significant.',
@@ -147,19 +147,6 @@ export const projects: Project[] = [
     image: '/projects/heatscape.png',
   },
   {
-    title: 'prisma-v8-codemod',
-    kind: 'AST codemod · npm',
-    summary:
-      'TypeScript AST codemod that migrates Prisma 7 queries to the Prisma 8 fluent API and flags legacy error handling for manual review.',
-    metrics: [
-      { value: '80%', label: 'queries auto-rewritten (64 of 80)' },
-      { value: '7', label: 'open-source repos validated' },
-    ],
-    stack: ['TypeScript', 'Node.js'],
-    github: 'https://github.com/jeeva-m-21/prisma-v8-codemod',
-    live: 'https://www.npmjs.com/package/prisma-v8-codemod',
-  },
-  {
     title: 'ResearchOS',
     kind: 'DDD backend platform',
     summary:
@@ -226,6 +213,7 @@ export const experiences: Experience[] = [
 ];
 
 export const recent = [
+  { date: 'Dec 2026', text: 'Released prisma-v8-codemod on npm: 2,000+ downloads in its first week', href: '#maintainer' },
   { date: 'Dec 2026', text: 'Docs PR merged into Apache Polaris', href: '#open-source' },
   { date: 'Dec 2026', text: 'Transcript import merged into ClickHouse Loom (+4,100 lines)', href: '#open-source' },
   { date: 'Dec 2026', text: 'Lekt grounding gate: 58% → 95% fully grounded cards', href: '#lekt' },
@@ -337,3 +325,53 @@ export const hackathon = {
   ],
   stack: ['Python', 'FastAPI', 'React', 'TypeScript', 'MCP'],
 };
+
+export const codemod = {
+  name: 'prisma-v8-codemod',
+  role: 'Author & maintainer',
+  pkg: 'prisma-v8-codemod',
+  tagline: 'Migrates Prisma 7 queries to Prisma 8’s new fluent ORM API, safely.',
+  description:
+    'Prisma 8 replaces the whole client API with a fluent query builder, so every query in an app has to be rewritten by hand. I built an AST codemod on ts-morph that rewrites them file by file, reads schema.prisma for exact model names, and type-checks its own output against Prisma 8 in CI. Anything it cannot rewrite unambiguously is left alone and reported with file:line:column.',
+  github: 'https://github.com/jeeva-m-21/prisma-v8-codemod',
+  npm: 'https://www.npmjs.com/package/prisma-v8-codemod',
+  upstream: { label: 'Reported a Prisma 8 behaviour change upstream (prisma/orm #31381)', href: 'https://github.com/prisma/orm/issues/31381' },
+  fallbackDownloads: 2025,
+  stats: [
+    { value: '80%', label: 'of real queries auto-rewritten (64 of 80, 7 codebases)' },
+    { value: '11', label: 'npm releases, latest v0.3.6' },
+    { value: '17', label: 'Prisma 7 → 8 query patterns supported' },
+  ],
+  practices: [
+    'Dry-run diffs by default; --write only on request',
+    'Output type-checked in CI against @prisma/orm-postgres 8.0.0-rc.28',
+    'Flags legacy P20xx error handling instead of faking it',
+    'Automated npm release workflow, CHANGELOG, CONTRIBUTING and SECURITY policy',
+    'Ships a SKILL.md so coding agents can run it and resolve review items',
+  ],
+  before: `const users = await prisma.user.findMany({
+  where: { active: true, age: { gt: 18 } },
+  select: { id: true, email: true },
+  orderBy: { createdAt: 'desc' },
+  take: 10,
+});`,
+  after: `const users = await db.orm.public.User
+  .where({ active: true })
+  .where((u) => u.age.gt(18))
+  .select('id', 'email')
+  .orderBy((u) => u.createdAt.desc())
+  .limit(10)
+  .all();`,
+};
+
+/** npm downloads over the last 30 days, refreshed daily via ISR; falls back to the last known value if npm is unreachable. */
+export async function npmDownloads(pkg: string, fallback: number): Promise<number> {
+  try {
+    const r = await fetch(`https://api.npmjs.org/downloads/point/last-month/${pkg}`, { next: { revalidate: 86400 } });
+    if (!r.ok) return fallback;
+    const d = (await r.json()) as { downloads?: number };
+    return typeof d.downloads === 'number' ? d.downloads : fallback;
+  } catch {
+    return fallback;
+  }
+}

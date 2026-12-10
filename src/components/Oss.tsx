@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { GitMerge, Star, ArrowUpRight } from 'lucide-react';
 import { ossRepos, ossTotals } from '@/lib/projects';
+import { Maintainer } from './Maintainer';
 import { Reveal, CountUp } from './motion';
 
 function DiffBar({ add, del }: { add: number; del: number }) {
@@ -17,7 +18,7 @@ function DiffBar({ add, del }: { add: number; del: number }) {
 
 const fmt = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n));
 
-export function OpenSource() {
+export function OpenSource({ codemodDownloads }: { codemodDownloads: number }) {
   const t = ossTotals;
   const stats = [
     { v: String(t.prs), l: 'pull requests merged upstream' },
@@ -27,11 +28,18 @@ export function OpenSource() {
   ];
   return (
     <section id="open-source" className="mx-auto max-w-[1160px] scroll-mt-16 px-5 py-24">
-      <Reveal className="mb-10 max-w-[680px]">
+      <Reveal className="mb-12 max-w-[680px]">
         <p className="eyebrow mb-3">Open source</p>
         <h2 className="serif text-[clamp(34px,4.2vw,52px)] leading-[1.02] tracking-[-0.01em]">
-          Contributions to other people&rsquo;s projects.
+          Tools I maintain, and code I&rsquo;ve contributed upstream.
         </h2>
+      </Reveal>
+
+      <Maintainer downloads={codemodDownloads} />
+
+      <Reveal className="mb-8 mt-20 max-w-[680px] border-t border-[var(--line)] pt-14">
+        <p className="eyebrow mb-3">Merged upstream</p>
+        <h3 className="serif text-[clamp(28px,3.2vw,40px)] leading-[1.05] tracking-[-0.01em]">Contributions to other people&rsquo;s projects.</h3>
         <p className="mt-3 text-[16px] leading-relaxed text-[var(--muted)]">
           Features, fixes and docs that maintainers at Apache, ClickHouse and others reviewed and merged. Each one links to the pull request.
         </p>

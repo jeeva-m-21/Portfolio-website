@@ -37,8 +37,10 @@
 3. **Shopfront** — PostGIS + MCP local-business directory, 234 tests, p50 22 ms. https://github.com/jeeva-m-21/shopfront
 4. **Path Finder ESKF** — C++17 IMU dead-reckoning, ATE -63.7%, 78x real-time, 272 tests. https://github.com/jeeva-m-21/samsung-track3-pathfinder
 5. **HeatScape GCC** — urban heat planner for 15 zones / 200 wards. https://github.com/jeeva-m-21/HeatScape-GCC
-6. **prisma-v8-codemod** — AST codemod, 80% of queries auto-migrated. https://github.com/jeeva-m-21/prisma-v8-codemod
 7. **ResearchOS** — DDD ML platform, hybrid vector+BM25 search. https://github.com/jeeva-m-21/ResearchOS
+
+## Open Source — Maintainer
+- **prisma-v8-codemod** (author & sole maintainer) — ts-morph AST codemod migrating Prisma 7 queries to Prisma 8's fluent ORM API. 2,000+ npm downloads in its first week, 11 releases (v0.3.6), 80% of real queries auto-rewritten (64/80 across 7 codebases), output type-checked against Prisma 8 RC in CI. Reported a Prisma 8 behaviour change upstream: https://github.com/prisma/orm/issues/31381. https://www.npmjs.com/package/prisma-v8-codemod · https://github.com/jeeva-m-21/prisma-v8-codemod
 
 ## Open Source (merged upstream)
 - apache/polaris #6309 — docs: troubleshooting page for credential vending and authorization
