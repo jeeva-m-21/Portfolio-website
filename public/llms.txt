@@ -31,36 +31,25 @@
 - Reduced inference latency to 78 ms on a Qualcomm Snapdragon 855 for near real-time drone crop monitoring.
 - Stack: PyTorch, YOLOv8, OpenCV, Edge AI, Snapdragon 855
 
-### HCLTech — Software Engineering Intern (2024, Chennai, India)
-- Contributed to enterprise-scale software development projects within cross-functional engineering teams.
-- Applied structured code review, testing, and documentation practices across large codebases.
-- Stack: Software Engineering, CI/CD, Enterprise Systems
-
 ## Selected Projects
-1. **Lekt** (2026) — Editorial Paper Reader (`TypeScript`, `Next.js`, `React`, `Tailwind CSS`)
-   - Summary: Daily arXiv preprint reader that turns dense papers into scannable Problem, Method, Results, and Limitations cards.
-   - Live: https://lekt.jeeva.website/ | GitHub: https://github.com/jeeva-m-21/lekt
-2. **Orient** (2026) — MCP Codebase Map (`TypeScript`, `MCP`, `Tree-sitter`, `Next.js`)
-   - Summary: Local-first MCP server that maps any codebase with Tree-sitter so developers and AI coding agents understand architecture without blind exploration.
-   - Metrics: 201 unit + 14 E2E tests, 100% local-first MCP, zero telemetry.
-   - GitHub: https://github.com/jeeva-m-21/orient
-3. **Shopfront** (2026) — PostGIS + MCP Directory (`TypeScript`, `Next.js 15`, `PostGIS`, `MCP`, `Vitest`)
-   - Summary: Chennai local business directory with natural-language spatial search powered by PostgreSQL/PostGIS, reranking, and an official MCP Registry server.
-   - Metrics: 234/234 Vitest passing, Playwright E2E verified, published on MCP Registry.
-   - Live: https://shopfront-rouge.vercel.app | GitHub: https://github.com/jeeva-m-21/shopfront
-4. **ResearchOS** (2026) — DDD Backend Platform (`Python`, `FastAPI`, `PostgreSQL`, `pgvector`, `Redis Streams`, `Next.js`)
-   - Summary: Open-source ML engineering platform for experiment tracking, block notebooks, hybrid semantic search, and an offline-first SDK.
-   - GitHub: https://github.com/jeeva-m-21/ResearchOS
-5. **Path Finder ESKF** (2026) — C++17 Inertial Navigation (`C++17`, `Python`, `15-State ESKF`)
-   - Summary: Zero-allocation C++17 15-state Error-State Kalman Filter (ESKF) for IMU-only dead-reckoning under heavy sensor degradation.
-   - Metrics: 2.102 m ATE RMSE, 12.80 ms/s single-core latency, 23.52 MB peak RSS.
-   - GitHub: https://github.com/jeeva-m-21/samsung-track3-pathfinder
-6. **HeatScape GCC** (2026) — Geospatial ML Planner (`TypeScript`, `Next.js`, `FastAPI`, `PostGIS`, `XGBoost`)
-   - Summary: Urban heat risk map and intervention planner covering all 15 zones and 200 wards of Greater Chennai Corporation.
-   - GitHub: https://github.com/jeeva-m-21/HeatScape-GCC
+1. **Lekt** — daily arXiv feed with LLM cards verified against the paper. Grounded cards 58% -> 95%, malformed cards 34% -> 0%, 4-5x faster cached reads, 165 API tests. Live: https://lekt.jeeva.website/ · https://github.com/jeeva-m-21/lekt
+2. **Kenwise** — MCP server + CLI that keeps folder notes verified against code. -43% agent cost (95% CI -54% to -22%), tool calls per orientation question 53 -> 15, 204 tests, npm package. https://kenwise.jeeva.website · https://github.com/jeeva-m-21/kenwise
+3. **Shopfront** — PostGIS + MCP local-business directory, 234 tests, p50 22 ms. https://github.com/jeeva-m-21/shopfront
+4. **Path Finder ESKF** — C++17 IMU dead-reckoning, ATE -63.7%, 78x real-time, 272 tests. https://github.com/jeeva-m-21/samsung-track3-pathfinder
+5. **HeatScape GCC** — urban heat planner for 15 zones / 200 wards. https://github.com/jeeva-m-21/HeatScape-GCC
+6. **prisma-v8-codemod** — AST codemod, 80% of queries auto-migrated. https://github.com/jeeva-m-21/prisma-v8-codemod
+7. **ResearchOS** — DDD ML platform, hybrid vector+BM25 search. https://github.com/jeeva-m-21/ResearchOS
+
+## Open Source (merged upstream)
+- apache/polaris #6309 — docs: troubleshooting page for credential vending and authorization
+- ClickHouse/loom #2121 — ingest-transcript imports Claude and ChatGPT data exports (+4,100 lines); #2049, #2050 — CLI help text
+- neomjs/neo #23519 — modernize legacy Apps and Examples CSS; #23532 — flag alias fix
+- git-cola/git-cola #1664 — clamp saved dialog geometry within desktop bounds
+- Paca-AI/paca #864 — allow CGNAT addresses for listed private plugin hosts
+- optiland/optiland #1269 — ThermalFocusShift analysis (+515 lines)
 
 ## Achievements
-- First Prize · HCLTech Embedded Systems Hackathon (2024)
+- First Prize · HCLTech Embedded Systems Hackathon (February 2026) — ForgeMCU Studio, multi-agent firmware generation (https://github.com/jeeva-m-21/ForgeMCU)
 - Merit Student Award (Twice) · VIT Chennai (2024–2025, 9.07 CGPA)
 - Coordinator · Frontend Kickstart, ACM VIT Chapter (2024)
 

@@ -82,7 +82,7 @@ docker-compose up -d
 | `/projects/zevaras` | Zevaras Legal AI — Production RAG platform |
 | `/projects/leaf-segmentation` | Leaf Segmentation — YOLOv8 edge AI |
 | `/research` | Neuromorphic intrusion detection research |
-| `/experience` | Professional timeline — IISc, HCLTech, Zevaras |
+| `/experience` | Professional timeline — IISc, Zevaras |
 | `/about` | Engineering philosophy and focus areas |
 | `/contact` | Email, GitHub, LinkedIn, location |
 | `/state` | Platform state — version history, content maturity |
