@@ -15,17 +15,16 @@ export function Hackathon() {
   return (
     <section id="hackathon" className="relative scroll-mt-16 overflow-hidden bg-[#0c0c0e] text-white">
       <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.07]" style={{ backgroundImage: 'linear-gradient(to right,#fff 1px,transparent 1px),linear-gradient(to bottom,#fff 1px,transparent 1px)', backgroundSize: '64px 64px' }} />
-      <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 h-[420px] w-[820px] -translate-x-1/2 rounded-full bg-[#e3b341]/20 blur-[120px]" />
       <div className="relative mx-auto grid max-w-[1160px] gap-12 px-5 py-24 lg:grid-cols-[1.05fr_1fr] lg:items-center">
         <Reveal>
           <span className="inline-flex items-center gap-2 rounded-full border border-[#e3b341]/40 bg-[#e3b341]/10 px-3 py-1 text-[12px] font-medium text-[#f5d77a]">
             <Trophy size={14} /> {h.prize} · {h.date}
           </span>
-          <h2 className="mt-5 text-[clamp(32px,4.4vw,52px)] font-semibold leading-[1.04] tracking-[-0.035em]">
-            First Prize at the <span className="text-[#f5d77a]">HCLTech</span> Embedded Systems Hackathon.
+          <h2 className="serif mt-5 text-[clamp(38px,5vw,60px)] leading-[1.02] tracking-[-0.01em]">
+            I won first prize at the <span className="italic text-[#f5d77a]">HCLTech</span> Embedded Systems Hackathon.
           </h2>
           <p className="mt-5 max-w-[560px] text-[17px] leading-relaxed text-white/70">
-            <span className="font-medium text-white">{h.project}</span>: {h.pitch}
+            My project, <span className="font-medium text-white">{h.project}</span>, is {h.pitch.charAt(0).toLowerCase() + h.pitch.slice(1)}
           </p>
           <ul className="mt-6 space-y-3">
             {h.points.map((p) => (

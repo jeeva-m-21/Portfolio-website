@@ -225,6 +225,14 @@ export const experiences: Experience[] = [
   },
 ];
 
+export const recent = [
+  { date: 'Dec 2026', text: 'Docs PR merged into Apache Polaris', href: '#open-source' },
+  { date: 'Dec 2026', text: 'Transcript import merged into ClickHouse Loom (+4,100 lines)', href: '#open-source' },
+  { date: 'Dec 2026', text: 'Lekt grounding gate: 58% → 95% fully grounded cards', href: '#lekt' },
+  { date: 'Jul 2026', text: 'Finished SDE internship at Zevaras (production RAG)', href: '#experience' },
+  { date: 'Feb 2026', text: 'First prize, HCLTech Embedded Systems Hackathon', href: '#hackathon' },
+];
+
 export const heroStats: Metric[] = [
   { value: '−43%', label: 'agent cost with Kenwise' },
   { value: '95%', label: 'grounded cards in Lekt' },

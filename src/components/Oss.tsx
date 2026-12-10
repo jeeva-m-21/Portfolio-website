@@ -29,11 +29,11 @@ export function OpenSource() {
     <section id="open-source" className="mx-auto max-w-[1160px] scroll-mt-16 px-5 py-24">
       <Reveal className="mb-10 max-w-[680px]">
         <p className="eyebrow mb-3">Open source</p>
-        <h2 className="text-[clamp(28px,3.4vw,40px)] font-semibold leading-[1.1] tracking-[-0.025em]">
-          Code merged by the maintainers of Apache, ClickHouse and more.
+        <h2 className="serif text-[clamp(34px,4.2vw,52px)] leading-[1.02] tracking-[-0.01em]">
+          Contributions to other people&rsquo;s projects.
         </h2>
         <p className="mt-3 text-[16px] leading-relaxed text-[var(--muted)]">
-          Features, fixes and docs, reviewed and accepted upstream. Every PR below links to the merged diff.
+          Features, fixes and docs that maintainers at Apache, ClickHouse and others reviewed and merged. Each one links to the pull request.
         </p>
       </Reveal>
 

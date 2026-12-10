@@ -90,3 +90,7 @@ body {
 @keyframes fade-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 .fade-up { animation: fade-up .7s cubic-bezier(.22,1,.36,1) both; }
 @media (prefers-reduced-motion: reduce) { .fade-up { animation: none; } }
+
+.serif { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; }
+.link { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; text-decoration-thickness: 1px; transition: text-decoration-color .15s, color .15s; }
+.link:hover { text-decoration-color: currentColor; color: var(--accent); }

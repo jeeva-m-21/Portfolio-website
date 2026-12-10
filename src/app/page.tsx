@@ -1,9 +1,8 @@
 import Image from 'next/image';
-import { ArrowRight, ArrowUpRight, Check, FileText, Mail, MapPin, GraduationCap, Trophy, Pin, GitMerge } from 'lucide-react';
-import { profile, lekt, kenwise, projects, experiences, heroStats, achievements, skills, imageCredits, type Featured } from '@/lib/projects';
+import { ArrowRight, ArrowUpRight, Check, FileText, Mail, MapPin, GraduationCap, Trophy } from 'lucide-react';
+import { recent, profile, lekt, kenwise, projects, experiences, achievements, skills, imageCredits, type Featured } from '@/lib/projects';
 import { Reveal, CountUp } from '@/components/motion';
 import { Gallery, type Shot } from '@/components/Gallery';
-import { TracePanel } from '@/components/TracePanel';
 import { Icon, Tag, GithubMark, LinkedinMark } from '@/components/Icon';
 import { OpenSource } from '@/components/Oss';
 import { Hackathon } from '@/components/Hackathon';
@@ -20,13 +19,11 @@ const kenwiseShots: Shot[] = [
   { label: 'Architecture', src: '/projects/kenwise/architecture.png', w: 3400, h: 1860, alt: 'Kenwise architecture: agents call the MCP server over stdio, which reads folder notes from the repo', url: 'docs/architecture.png' },
 ];
 
-const marquee = ['Python', 'TypeScript', 'C++17', 'FastAPI', 'Next.js', 'React', 'PostgreSQL', 'Redis', 'PyTorch', 'MCP', 'Docker', 'Kubernetes', 'SQLite', 'Vitest', 'GitHub Actions', 'Vercel', 'Node.js', 'OpenCV'];
-
 function SectionHead({ eyebrow, title, sub }: { eyebrow: string; title: string; sub?: string }) {
   return (
     <Reveal className="mb-10 max-w-[640px]">
       <p className="eyebrow mb-3">{eyebrow}</p>
-      <h2 className="text-[clamp(28px,3.4vw,40px)] font-semibold leading-[1.1] tracking-[-0.025em]">{title}</h2>
+      <h2 className="serif text-[clamp(34px,4.2vw,52px)] leading-[1.02] tracking-[-0.01em]">{title}</h2>
       {sub && <p className="mt-3 text-[16px] leading-relaxed text-[var(--muted)]">{sub}</p>}
     </Reveal>
   );
@@ -37,15 +34,13 @@ function FeaturedProject({ p, shots, index }: { p: Featured; shots: Shot[]; inde
     <article id={p.slug} className="scroll-mt-20 border-t border-[var(--line)] py-16 first:border-t-0 first:pt-0">
       <Reveal>
         <div className="mb-6 flex flex-wrap items-center gap-3">
-          <span className="chip !border-[var(--accent)]/30 !bg-[var(--accent-soft)] !text-[var(--accent)]">
-            <Pin size={12} /> Pinned {String(index + 1).padStart(2, '0')}
-          </span>
+          <span className="mono text-[13px] text-[var(--faint)]">{String(index + 1).padStart(2, '0')}</span>
           <span className="eyebrow">{p.kind}</span>
         </div>
         <div className="flex items-start gap-4">
           <Image src={p.icon} alt="" width={44} height={44} className="mt-1 h-11 w-11 rounded-xl" />
           <div>
-            <h3 className="text-[clamp(30px,4vw,48px)] font-semibold leading-[1.05] tracking-[-0.03em]">{p.name}</h3>
+            <h3 className="serif text-[clamp(38px,4.6vw,56px)] leading-none tracking-[-0.01em]">{p.name}</h3>
             <p className="mt-2 max-w-[720px] text-[18px] leading-snug text-[var(--ink)]/80">{p.tagline}</p>
           </div>
         </div>
@@ -92,68 +87,49 @@ function FeaturedProject({ p, shots, index }: { p: Featured; shots: Shot[]; inde
 export default function HomePage() {
   return (
     <>
-      {/* Hero */}
-      <section id="top" className="relative overflow-hidden">
-        <div aria-hidden className="grid-bg pointer-events-none absolute inset-0" />
-        <div className="relative mx-auto max-w-[1160px] px-5 pb-16 pt-16 text-center sm:pt-24">
-          <div className="fade-up">
-            <div className="flex flex-wrap items-center justify-center gap-2">
-              <a href="#hackathon" className="chip !border-[#e3b341]/50 !bg-[#fdf6e3] !text-[#8a6a10] hover:!border-[#e3b341]">
-                <Trophy size={12} /> First Prize · HCLTech Hackathon <ArrowRight size={12} />
-              </a>
-              <a href="#open-source" className="chip !bg-white hover:border-[var(--line-strong)]">
-                <GitMerge size={12} className="text-[#8250df]" /> Merged into Apache &amp; ClickHouse <ArrowRight size={12} />
-              </a>
-              <a href="#lekt" className="chip !bg-white hover:border-[var(--line-strong)]">
-                <span className="live-dot h-1.5 w-1.5 rounded-full bg-[var(--green)]" /> Lekt is live <ArrowRight size={12} />
-              </a>
-            </div>
-          </div>
-          <div className="fade-up" style={{ animationDelay: '0.05s' }}>
-            <h1 className="mx-auto mt-6 max-w-[900px] text-[clamp(38px,6.4vw,76px)] font-semibold leading-[1.02] tracking-[-0.04em]">
-              I build AI systems and developer tools that <span className="text-[var(--accent)]">prove they work.</span>
+      {/* Intro */}
+      <section id="top" className="mx-auto max-w-[1160px] px-5 pb-20 pt-16 sm:pt-24">
+        <div className="grid gap-14 lg:grid-cols-[1.35fr_1fr] lg:gap-20">
+          <div>
+            <p className="fade-up mono text-[13px] text-[var(--muted)]">Software engineer · Chennai, India</p>
+            <h1 className="fade-up serif mt-5 text-[clamp(52px,8vw,96px)] leading-[0.95] tracking-[-0.02em]" style={{ animationDelay: '0.05s' }}>
+              Hi, I&rsquo;m Jeeva.
             </h1>
-          </div>
-          <div className="fade-up" style={{ animationDelay: '0.1s' }}>
-            <p className="mx-auto mt-6 max-w-[640px] text-[18px] leading-relaxed text-[var(--muted)]">
-              {profile.name} · {profile.role} · {profile.location}. Backend retrieval, MCP tooling and evaluated LLM pipelines, with the benchmarks to back them. Contributor to Apache Polaris and ClickHouse Loom. M.Tech at VIT Chennai, 9.07 CGPA.
-            </p>
-          </div>
-          <div className="fade-up mt-8 flex flex-wrap items-center justify-center gap-3" style={{ animationDelay: '0.15s' }}>
-            <a href="#projects" className="btn btn-primary">See the work <ArrowRight size={15} /></a>
-            <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="btn"><FileText size={15} />Resume</a>
-            <a href={`mailto:${profile.email}`} className="btn"><Mail size={15} />Email me</a>
-          </div>
-          <div className="fade-up mt-14" style={{ animationDelay: '0.25s' }}><TracePanel /></div>
-        </div>
-      </section>
-
-      {/* Hero stats */}
-      <section aria-label="Key metrics" className="border-y border-[var(--line)] bg-[var(--bg-soft)]">
-        <dl className="mx-auto grid max-w-[1160px] grid-cols-2 lg:grid-cols-4">
-          {heroStats.map((s, i) => (
-            <div key={s.label} className={`flex flex-col px-5 py-8 ${i % 2 ? 'border-l border-[var(--line)]' : ''} ${i > 0 ? 'lg:border-l lg:border-[var(--line)]' : ''} ${i > 1 ? 'max-lg:border-t max-lg:border-[var(--line)]' : ''}`}>
-              <dt className="order-2 mt-1 text-[13px] text-[var(--muted)]">{s.label}</dt>
-              <dd className="text-[clamp(30px,4vw,44px)] font-semibold tracking-[-0.03em]"><CountUp value={s.value} /></dd>
+            <div className="fade-up mt-8 max-w-[600px] space-y-4 text-[18px] leading-[1.65] text-[var(--ink)]/80" style={{ animationDelay: '0.1s' }}>
+              <p>
+                I build backend and AI systems, and I care most about the part that comes after the demo: tests, evals and numbers that show the thing actually works.
+              </p>
+              <p>
+                Lately I&rsquo;ve shipped <a href="#lekt" className="link">Lekt</a>, a research feed that fact-checks its own AI summaries, and <a href="#kenwise" className="link">Kenwise</a>, an MCP tool that cut a coding agent&rsquo;s cost by 43%. I won first prize at the <a href="#hackathon" className="link">HCLTech hackathon</a>, and I&rsquo;ve had <a href="#open-source" className="link">pull requests merged</a> into Apache Polaris and ClickHouse.
+              </p>
+              <p>I&rsquo;m studying for an integrated M.Tech in Software Engineering at VIT Chennai (9.07 CGPA).</p>
             </div>
-          ))}
-        </dl>
-      </section>
+            <div className="fade-up mt-8 flex flex-wrap gap-x-6 gap-y-3 text-[15px] font-medium" style={{ animationDelay: '0.15s' }}>
+              <a href={`mailto:${profile.email}`} className="inline-flex items-center gap-2 hover:text-[var(--accent)]"><Mail size={16} />Email</a>
+              <a href={profile.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-[var(--accent)]"><GithubMark />GitHub</a>
+              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-[var(--accent)]"><LinkedinMark />LinkedIn</a>
+              <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-[var(--accent)]"><FileText size={16} />Resume</a>
+            </div>
+          </div>
 
-      {/* Marquee */}
-      <section aria-label="Technology stack" className="marquee overflow-hidden border-b border-[var(--line)] py-6">
-        <div className="marquee-track flex gap-10">
-          {[...marquee, ...marquee].map((n, i) => (
-            <span key={i} aria-hidden={i >= marquee.length} className="flex items-center gap-2.5 whitespace-nowrap text-[15px] text-[var(--muted)]">
-              <Icon name={n} size={18} />{n}
-            </span>
-          ))}
+          <aside className="fade-up lg:pt-14" style={{ animationDelay: '0.2s' }} aria-label="Recently">
+            <p className="eyebrow mb-5">Recently</p>
+            <ol className="relative border-l border-[var(--line)]">
+              {recent.map((r) => (
+                <li key={r.text} className="relative pb-6 pl-6 last:pb-0">
+                  <span aria-hidden className="absolute -left-[4.5px] top-[7px] h-2 w-2 rounded-full bg-[var(--ink)] ring-4 ring-white" />
+                  <p className="mono text-[12px] text-[var(--faint)]">{r.date}</p>
+                  <a href={r.href} className="mt-0.5 block text-[15px] leading-snug hover:text-[var(--accent)]">{r.text}</a>
+                </li>
+              ))}
+            </ol>
+          </aside>
         </div>
       </section>
 
       {/* Projects */}
-      <section id="projects" className="mx-auto max-w-[1160px] scroll-mt-16 px-5 py-24">
-        <SectionHead eyebrow="Pinned projects" title="Two things I shipped, measured end to end." sub="Both are public, tested and deployed. The numbers below come from each repo's own evals and benchmarks." />
+      <section id="projects" className="mx-auto max-w-[1160px] scroll-mt-16 border-t border-[var(--line)] px-5 py-24">
+        <SectionHead eyebrow="Selected work" title="Two projects I built end to end." sub="Both are public, tested and running. Every number comes from the repo's own evals and benchmarks." />
         <FeaturedProject p={lekt} shots={lektShots} index={0} />
         <FeaturedProject p={kenwise} shots={kenwiseShots} index={1} />
       </section>
@@ -163,7 +139,7 @@ export default function HomePage() {
 
       <section id="more" className="border-y border-[var(--line)] bg-[var(--bg-soft)] py-24">
         <div className="mx-auto max-w-[1160px] px-5">
-          <SectionHead eyebrow="More work" title="Systems, ML and geospatial." sub="Smaller in scope, same habit: ship it with tests and a number." />
+          <SectionHead eyebrow="More work" title="Other things I’ve built." sub="Smaller in scope: systems, computer vision and geospatial work." />
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {projects.map((p, i) => (
               <Reveal key={p.title} delay={(i % 3) * 0.06}>
@@ -200,7 +176,7 @@ export default function HomePage() {
 
       {/* Experience */}
       <section id="experience" className="mx-auto max-w-[1160px] scroll-mt-16 px-5 py-24">
-        <SectionHead eyebrow="Experience" title="Production retrieval and edge ML." />
+        <SectionHead eyebrow="Experience" title="Where I’ve worked." />
         <div className="space-y-5">
           {experiences.map((e, i) => (
             <Reveal key={e.organization} delay={i * 0.06}>
@@ -261,7 +237,7 @@ export default function HomePage() {
       {/* Skills */}
       <section id="skills" className="scroll-mt-16 border-y border-[var(--line)] bg-[var(--bg-soft)] py-24">
         <div className="mx-auto max-w-[1160px] px-5">
-          <SectionHead eyebrow="Skills" title="The toolbox, grouped by what I use it for." />
+          <SectionHead eyebrow="Skills" title="What I work with." />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {skills.map((g, i) => (
               <Reveal key={g.heading} delay={i * 0.05}>
@@ -283,18 +259,19 @@ export default function HomePage() {
       </section>
 
       {/* Contact */}
-      <section id="contact" className="relative scroll-mt-16 overflow-hidden">
-        <div aria-hidden className="grid-bg pointer-events-none absolute inset-0 opacity-70" />
-        <div className="relative mx-auto max-w-[1160px] px-5 py-28 text-center">
+      <section id="contact" className="scroll-mt-16 border-t border-[var(--line)]">
+        <div className="mx-auto max-w-[1160px] px-5 py-24">
           <Reveal>
             <p className="eyebrow mb-4">Contact</p>
-            <h2 className="mx-auto max-w-[720px] text-[clamp(32px,5vw,56px)] font-semibold leading-[1.05] tracking-[-0.035em]">Hiring for backend, AI infra or developer tooling?</h2>
-            <p className="mx-auto mt-4 max-w-[480px] text-[16px] text-[var(--muted)]">I reply within a day. The fastest way to know me is the code: everything above is public.</p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <a href={`mailto:${profile.email}`} className="btn btn-primary"><Mail size={15} />{profile.email}</a>
-              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="btn"><LinkedinMark />LinkedIn</a>
-              <a href={profile.github} target="_blank" rel="noopener noreferrer" className="btn"><GithubMark />GitHub</a>
-              <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="btn"><FileText size={15} />Resume</a>
+            <h2 className="serif text-[clamp(44px,6vw,76px)] leading-none tracking-[-0.01em]">Say hello.</h2>
+            <p className="mt-5 max-w-[540px] text-[17px] leading-relaxed text-[var(--muted)]">
+              I&rsquo;m always happy to talk about backend, AI infrastructure and developer tools. Email is the best way to reach me.
+            </p>
+            <a href={`mailto:${profile.email}`} className="link mt-8 inline-block text-[clamp(20px,2.6vw,30px)] font-medium">{profile.email}</a>
+            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-[15px] font-medium text-[var(--muted)]">
+              <a href={profile.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-[var(--ink)]"><GithubMark />GitHub</a>
+              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-[var(--ink)]"><LinkedinMark />LinkedIn</a>
+              <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-[var(--ink)]"><FileText size={16} />Resume (PDF)</a>
             </div>
           </Reveal>
         </div>
